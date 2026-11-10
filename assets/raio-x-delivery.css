@@ -1,0 +1,28 @@
+/* Página do Raio-X do Delivery (10/11/2026). Reaproveita style.css + zatti-hub.css; aqui só o que é dela. */
+.hero .wrap.rx-hero-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
+@media(min-width:900px){.hero .wrap.rx-hero-grid{grid-template-columns:1.15fr .85fr;}}
+.rx-print{margin:0;text-align:center;}
+.rx-tela{max-width:340px;margin:0 auto;max-height:560px;overflow:hidden;border-radius:22px;border:1px solid #C9882A66;
+  box-shadow:0 30px 60px -30px #000c;background:#F5F0E8;position:relative;}
+.rx-tela::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#0D1F2D99);pointer-events:none;}
+.rx-tela img{display:block;width:100%;height:auto;}
+.rx-print figcaption{font-size:13px;color:var(--cream-dim);margin-top:12px;}
+.rx-galeria{display:grid;grid-template-columns:1fr;gap:28px;margin-top:40px;}
+@media(min-width:760px){.rx-galeria{grid-template-columns:1fr 1fr;}}
+.rx-galeria .rx-tela{max-height:460px;}
+.rx-passos{list-style:none;counter-reset:passo;padding:0;margin:28px 0 0;display:grid;gap:14px;}
+.rx-passos li{counter-increment:passo;position:relative;padding:16px 18px 16px 62px;background:#fff;border:1px solid #0D1F2D1f;border-radius:14px;line-height:1.5;}
+.rx-passos li::before{content:counter(passo);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;
+  background:var(--navy);color:var(--cream);font-weight:700;display:flex;align-items:center;justify-content:center;}
+.rx-requisito{margin-top:28px;border-left:4px solid var(--amber);background:#C9882A14;padding:18px 20px;border-radius:0 14px 14px 0;}
+.rx-requisito h3{margin:0 0 6px;font-size:18px;color:var(--navy);}
+.rx-requisito p{margin:0;}
+.rx-de{font-size:17px;color:var(--ink-soft);margin-top:8px;}
+.rx-de s{color:#a8432f;}
+.pagina-raio-x #oferta .offer-box{margin-top:0;}
+@media(max-width:520px){.rx-passos li{padding:14px 14px 14px 56px;}.rx-tela{max-height:480px;}}
+/* Cards brancos dentro de faixa escura: texto escuro (o tema escuro clareia h3, li e notas). */
+.pagina-raio-x .band:not(.band-light) .feature h3,.pagina-raio-x .offer-box .offer-price{color:var(--navy);}
+.pagina-raio-x .band:not(.band-light) .feature p,.pagina-raio-x .offer-box .offer-list li,.pagina-raio-x .offer-box .microcopy{color:var(--ink-soft,#4a5560);}
+.pagina-raio-x .band-light .btn-outline{color:var(--navy);border-color:var(--navy);}
+.pagina-raio-x .band-light .btn-outline:hover{background:#0D1F2D12;}
