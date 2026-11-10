@@ -155,11 +155,11 @@
   <h3 id="modal-rx-titulo">Preencha para ir ao pagamento</h3>
   <form class="checkout-form" data-produto="raio-x-delivery" data-redirect="https://wa.me/5511963898411?text=Quero%20o%20Raio-X%20do%20Delivery">
     <input type="hidden" name="produto" value="Raio-X do Delivery">
-    <div class="field"><label>Nome</label><input type="text" name="nome" autocomplete="name" required></div>
-    <div class="field"><label>Nome do restaurante</label><input type="text" name="negocio" autocomplete="organization" maxlength="80" required></div>
-    <div class="field"><label>WhatsApp com DDD (o pacote chega aqui)</label><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" required></div>
-    <div class="field"><label>E-mail</label><input type="email" name="email" autocomplete="email" maxlength="254" required></div>
-    <div class="field"><label>Faturamento médio hoje por mês</label><select name="faturamento_atual" required><option value="" disabled selected>Escolha uma faixa</option><option>Até R$50 mil</option><option>R$50 a 100 mil</option><option>R$100 a 200 mil</option><option>R$200 a 500 mil</option></select></div>
+    <div class="field"><label for="rx-nome">Nome</label><input id="rx-nome" type="text" name="nome" autocomplete="name" required></div>
+    <div class="field"><label for="rx-negocio">Nome do restaurante</label><input id="rx-negocio" type="text" name="negocio" autocomplete="organization" maxlength="80" required></div>
+    <div class="field"><label for="rx-whatsapp">WhatsApp com DDD (o pacote chega aqui)</label><input id="rx-whatsapp" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" required></div>
+    <div class="field"><label for="rx-email">E-mail</label><input id="rx-email" type="email" name="email" autocomplete="email" maxlength="254" required></div>
+    <div class="field"><label for="rx-faturamento_atual">Faturamento médio hoje por mês</label><select id="rx-faturamento_atual" name="faturamento_atual" required><option value="" disabled selected>Escolha uma faixa</option><option>Até R$50 mil</option><option>R$50 a 100 mil</option><option>R$100 a 200 mil</option><option>R$200 a 500 mil</option></select></div>
     <label class="aceite"><input type="checkbox" name="aceite" value="sim" required> <span>Aceito receber o pacote e o contato da Zatti no WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
     <button class="btn btn-block" type="submit">Continuar para o pagamento</button>
     <p class="form-note">Pagamento seguro pelo Mercado Pago. O pacote chega no seu WhatsApp logo depois.</p>
