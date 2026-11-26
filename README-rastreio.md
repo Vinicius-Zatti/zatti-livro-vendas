@@ -60,6 +60,6 @@ InitiateCheckout no servidor, use os mesmos `event_id_lead` e `event_id_checkout
 
 ## Testes
 
-`node --test test/` (sem dependências; DOM mínimo falso).
+`node --test test/rastreio.test.js` (sem dependências; DOM mínimo falso).
 
 Pendente: não há banner de cookies. Avaliar antes de escalar anúncios (LGPD).

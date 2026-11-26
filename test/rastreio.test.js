@@ -1,4 +1,4 @@
-// Testes do rastreio e da integração com o formulário de venda. Rodar: node --test test/
+// Testes do rastreio e da integração com o formulário de venda. Rodar: node --test test/rastreio.test.js
 // Sem dependências: um DOM mínimo falso basta para assets/rastreio.js e assets/zatti-hub.js.
 const test = require("node:test");
 const assert = require("node:assert/strict");
