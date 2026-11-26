@@ -3,6 +3,8 @@
 // Pagamento: o Vini cria o Checkout Pro do Mercado Pago (volta para a página de obrigado). Se o
 // Vini falhar ou demorar mais de ~3 s, cai no link fixo do Mercado Pago (data-redirect).
 // Nenhuma falha bloqueia a venda.
+// Rastreio (assets/rastreio.js, opcional): manda o campo "rastreio" ao Vini e dispara Lead e
+// InitiateCheckout no Pixel da Meta quando ligado. Sem o rastreio na página, o fluxo é o mesmo.
 var VINI_URL = "https://vini-production-33a6.up.railway.app";
 var VINI_LEADS_URL = VINI_URL + "/site/lead";
 var VINI_CHECKOUT_URL = VINI_URL + "/site/checkout";
@@ -24,12 +26,40 @@ function origemDaVisita() {
   try { return new URLSearchParams(window.location.search).get("origem") || "site"; } catch (e) { return "site"; }
 }
 
+// Dados de campanha do envio (UTM, fbclid, fbc, fbp) + os event_id que o servidor reaproveita
+// na Conversions API. Devolve null se o rastreio não estiver na página.
+function rastreioDoEnvio() {
+  var r = window.ZattiRastreio;
+  if (!r || typeof r.dados !== "function") return null;
+  try {
+    var id = r.novoId();
+    var d = r.dados();
+    d.event_id_lead = "lead-" + id;
+    d.event_id_checkout = "ic-" + id;
+    return d;
+  } catch (e) { return null; }
+}
+
+// Dispara um evento no Pixel, se o rastreio estiver ligado. Devolve true se disparou.
+function eventoPixel(nome, params, eventId) {
+  var r = window.ZattiRastreio;
+  if (!r || typeof r.evento !== "function") return false;
+  try { return r.evento(nome, params, eventId) === true; } catch (e) { return false; }
+}
+
+// Valor do produto para o InitiateCheckout: atributo data-valor do formulário (ex.: "19.90").
+function valorDoForm(form) {
+  var v = parseFloat(String(form.getAttribute("data-valor") || "").replace(",", "."));
+  return isFinite(v) && v > 0 ? v : null;
+}
+
 // Envia o lead ao Vini. Devolve uma promessa que nunca rejeita: o id do lead, ou null.
-function enviarLeadVini(form, produtoPadrao, signal) {
+function enviarLeadVini(form, produtoPadrao, signal, rastreio) {
   var dados = new FormData(form);
   var corpo = { origem: origemDaVisita(), pagina: window.location.pathname };
   CAMPOS_LEAD.forEach(function (c) { var v = dados.get(c); if (v) corpo[c] = String(v); });
   if (!corpo.produto) corpo.produto = produtoPadrao || "Site";
+  if (rastreio) corpo.rastreio = rastreio;
   return fetch(VINI_LEADS_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -42,13 +72,13 @@ function enviarLeadVini(form, produtoPadrao, signal) {
 }
 
 // Pede ao Vini o link do Checkout Pro. Devolve o init_point, ou null em até ~3 s.
-function criarCheckout(produto, leadId) {
+function criarCheckout(produto, leadId, rastreio) {
   var controller = "AbortController" in window ? new AbortController() : null;
   var timer = setTimeout(function () { if (controller) controller.abort(); }, 3000);
   return fetch(VINI_CHECKOUT_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ produto: produto, lead_id: leadId || undefined }),
+    body: JSON.stringify({ produto: produto, lead_id: leadId || undefined, rastreio: rastreio || undefined }),
     signal: controller ? controller.signal : undefined,
   })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -97,7 +127,10 @@ document.addEventListener("DOMContentLoaded", function () {
       })
         .then(function (r) { return r.ok; })
         .catch(function () { return false; });
-      var vini = enviarLeadVini(form, null, signal);
+      var rastreio = rastreioDoEnvio();
+      var nomeProduto = data.get("produto") || form.getAttribute("data-produto") || "Site";
+      eventoPixel("Lead", { content_name: String(nomeProduto) }, rastreio && rastreio.event_id_lead);
+      var vini = enviarLeadVini(form, null, signal, rastreio);
 
       Promise.all([formspree, vini]).then(function (res) {
         clearTimeout(timer);
@@ -107,8 +140,16 @@ document.addEventListener("DOMContentLoaded", function () {
         var produto = form.getAttribute("data-produto");
         if (redirect) {
           btn.textContent = "Abrindo o pagamento...";
-          var checkout = produto ? criarCheckout(produto, leadId) : Promise.resolve(null);
-          checkout.then(function (url) { window.location.href = url || redirect; });
+          var checkout = produto ? criarCheckout(produto, leadId, rastreio) : Promise.resolve(null);
+          checkout.then(function (url) {
+            var ic = { content_name: String(nomeProduto) };
+            var valor = valorDoForm(form);
+            if (valor) { ic.value = valor; ic.currency = "BRL"; }
+            var disparou = eventoPixel("InitiateCheckout", ic, rastreio && rastreio.event_id_checkout);
+            // Com o Pixel ligado, uma pausa curta para o evento sair antes de trocar de página.
+            var ir = function () { window.location.href = url || redirect; };
+            if (disparou) setTimeout(ir, 300); else ir();
+          });
           return;
         }
         if (!ok) {
