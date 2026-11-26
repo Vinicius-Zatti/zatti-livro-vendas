@@ -135,7 +135,7 @@ function montarPagina({ url, rastreio, checkoutOk = true, campos, atributos }) {
   const ouvintes = {};
   const u = new URL(url);
   const location = { href: u.href, search: u.search, pathname: u.pathname, hostname: u.hostname, protocol: u.protocol };
-  const attrs = Object.assign({ "data-produto": "raio-x-delivery", "data-valor": "19.90", "data-redirect": "https://wa.me/fallback" }, atributos);
+  const attrs = Object.assign({ "data-produto": "raio-x-delivery", "data-valor": "47.00", "data-redirect": "https://wa.me/fallback" }, atributos);
   const btn = { textContent: "Continuar", disabled: false };
   const form = {
     _campos: Object.assign({ produto: "Raio-X do Delivery", nome: "Ana", whatsapp: "11999999999", email: "a@b.com" }, campos),
@@ -231,7 +231,7 @@ test("ativo: Lead e InitiateCheckout chamam fbq com eventID e valor BRL", async 
   const lead = simples(eventos.find((e) => e[1] === "Lead"));
   const ic = simples(eventos.find((e) => e[1] === "InitiateCheckout"));
   assert.deepEqual(lead, ["track", "Lead", { content_name: "Raio-X do Delivery" }, { eventID: r.event_id_lead }]);
-  assert.deepEqual(ic, ["track", "InitiateCheckout", { content_name: "Raio-X do Delivery", value: 19.9, currency: "BRL" }, { eventID: r.event_id_checkout }]);
+  assert.deepEqual(ic, ["track", "InitiateCheckout", { content_name: "Raio-X do Delivery", value: 47, currency: "BRL" }, { eventID: r.event_id_checkout }]);
   assert.equal(eventos.some((e) => e[1] === "Purchase"), false, "navegador não envia Purchase");
   assert.equal(p.location.href, "https://mp.test/ip");
 });
