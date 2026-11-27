@@ -50,6 +50,10 @@ Campo ausente quando `rastreio.js` não carregou. Valor sem dado vem `null`.
 | `fbc` | `"fb.1.1700000000123.IwAR0..."` |
 | `fbp` | `"fb.1.1690000000000.987654"` |
 | `pagina_url` | URL completa da página do envio |
+| `consentimento` | `"aceitou"`, `"recusou"` ou `"pendente"` (escolha do aviso de cookies; `"pendente"` também com o Pixel desligado) |
+
+Quem recusou vai com `fbc` e `fbp` em `null`; UTMs, `fbclid` e `origem` continuam, porque são do
+próprio site.
 | `event_id_lead` | `"lead-<id>"` |
 | `event_id_checkout` | `"ic-<id>"` (mesmo `<id>` do lead) |
 

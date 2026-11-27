@@ -151,3 +151,24 @@ test("Purchase espera o Aceitar quando a escolha ainda não foi feita", () => {
   assert.equal(R.compraDaUrl("?collection_id=77&collection_status=approved", "/zatti-hub/obrigado/").eventId, "compra-77");
   assert.equal(R.compraDaUrl("?payment_id=77&status=approved", "/zatti-hub/obrigado/").params.value, 718.8);
 });
+
+test("dados(): recusou manda fbc e fbp nulos e mantém UTM e fbclid; consentimento no objeto", () => {
+  const url = "https://zatticonsultoria.com.br/raio-x-delivery/?utm_source=facebook&fbclid=F9";
+  const comCookies = (w) => { w.document.cookie = "_fbc=fb.1.1.F9; _fbp=fb.1.2.3"; return w; };
+  const w = janela(url, LIGADO);
+  const z = R.criar(w).iniciar();
+  assert.equal(z.dados().consentimento, "pendente");
+  botao(w, "Recusar").ouvintes.click();
+  comCookies(w);
+  const d = z.dados();
+  assert.equal(d.consentimento, "recusou");
+  assert.equal(d.fbc, null);
+  assert.equal(d.fbp, null);
+  assert.equal(d.utm_source, "facebook");
+  assert.equal(d.fbclid, "F9");
+  const w2 = comCookies(janela(url, LIGADO, aceito()));
+  const d2 = R.criar(w2).iniciar().dados();
+  assert.equal(d2.consentimento, "aceitou");
+  assert.equal(d2.fbc, "fb.1.1.F9");
+  assert.equal(d2.fbp, "fb.1.2.3");
+});

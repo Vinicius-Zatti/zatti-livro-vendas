@@ -67,7 +67,7 @@ test("captura e persiste UTM, fbclid e origem por 30 dias", () => {
   const d = R.criar(w2, { agora: () => t0 + 29 * DIA }).iniciar().dados();
   assert.deepEqual(
     { ...d, fbc: undefined },
-    { utm_source: "facebook", utm_medium: "paid", utm_campaign: "mini-expert", utm_content: "video1", utm_term: "ifood", fbclid: "ABC123", origem: "reels", fbc: undefined, fbp: null, pagina_url: "https://zatticonsultoria.com.br/zatti-hub/" }
+    { utm_source: "facebook", utm_medium: "paid", utm_campaign: "mini-expert", utm_content: "video1", utm_term: "ifood", fbclid: "ABC123", origem: "reels", fbc: undefined, fbp: null, pagina_url: "https://zatticonsultoria.com.br/zatti-hub/", consentimento: "pendente" }
   );
   assert.equal(d.fbc, "fb.1." + t0 + ".ABC123", "fbc guardado vale mesmo sem o cookie");
   const vencido = R.criar(janela("https://zatticonsultoria.com.br/", null, st), { agora: () => t0 + 31 * DIA }).iniciar().dados();
@@ -217,7 +217,7 @@ test("corpo do lead e do checkout recebem rastreio; desligado não chama fbq", a
   const p = montarPagina({ url: "https://zatticonsultoria.com.br/raio-x-delivery/?utm_source=facebook&utm_campaign=mx&fbclid=F1", rastreio: { config: { pixelId: "", ativo: false } } });
   await p.enviar();
   const r = corpo(p, "/site/lead").rastreio;
-  assert.deepEqual(Object.keys(r).sort(), ["event_id_checkout", "event_id_lead", "fbc", "fbclid", "fbp", "origem", "pagina_url", "utm_campaign", "utm_content", "utm_medium", "utm_source", "utm_term"]);
+  assert.deepEqual(Object.keys(r).sort(), ["consentimento", "event_id_checkout", "event_id_lead", "fbc", "fbclid", "fbp", "origem", "pagina_url", "utm_campaign", "utm_content", "utm_medium", "utm_source", "utm_term"]);
   assert.equal(r.utm_source, "facebook");
   assert.equal(r.fbclid, "F1");
   assert.match(r.fbc, /^fb\.1\.\d+\.F1$/);

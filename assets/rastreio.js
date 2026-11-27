@@ -281,6 +281,8 @@
         var reg = lerGuardado();
         if (!valido(reg, relogio())) reg = null;
         var c = (reg && reg.campos) || {};
+        var e = escolha();
+        var recusou = e === "recusado"; // recusou: nenhum identificador da Meta vai ao Vini
         return {
           utm_source: c.utm_source || null,
           utm_medium: c.utm_medium || null,
@@ -289,9 +291,10 @@
           utm_term: c.utm_term || null,
           fbclid: c.fbclid || null,
           origem: c.origem || null,
-          fbc: lerCookie(doc.cookie, "_fbc") || (reg && reg.fbc) || null,
-          fbp: lerCookie(doc.cookie, "_fbp"),
+          fbc: recusou ? null : lerCookie(doc.cookie, "_fbc") || (reg && reg.fbc) || null,
+          fbp: recusou ? null : lerCookie(doc.cookie, "_fbp"),
           pagina_url: String((win.location && win.location.href) || ""),
+          consentimento: e === "aceito" ? "aceitou" : recusou ? "recusou" : "pendente",
         };
       },
 
