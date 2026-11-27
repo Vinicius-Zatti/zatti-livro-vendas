@@ -2,16 +2,27 @@
 
 Arquivos: `assets/rastreio-config.js` (liga e desliga), `assets/rastreio.js` (captura e Pixel),
 integração em `assets/zatti-hub.js` (formulários de venda), `scripts/incluir-rastreio.py`
-(coloca os dois scripts no `<head>` de todas as páginas) e `test/rastreio.test.js`.
+(coloca os dois scripts no `<head>` de todas as páginas), `test/rastreio.test.js` e
+`test/consentimento.test.js`.
 
 ## Como ligar o Pixel
 
 1. Em `assets/rastreio-config.js`, cole o ID do Pixel e troque `ativo` para `true`:
    `window.ZATTI_RASTREIO = { pixelId: "1234567890", ativo: true };`
-2. Publique. Com `pixelId` vazio ou `ativo: false` nada é carregado da Meta. A captura de UTM e o
-   campo `rastreio` enviado ao Vini funcionam sempre, ligado ou não.
+2. Publique. Com `pixelId` vazio ou `ativo: false` nada é carregado da Meta e o aviso de cookies
+   não aparece. A captura de UTM e o campo `rastreio` enviado ao Vini funcionam sempre.
 3. Página nova no site: rode `python scripts/incluir-rastreio.py` (idempotente). Para só conferir
    (parser HTML, scripts no `<head>` com `defer`, uma vez cada): `python scripts/incluir-rastreio.py --checar`.
+
+## Aviso de cookies (LGPD)
+
+Com o Pixel ligado, `rastreio.js` mostra um aviso pequeno no canto de baixo (azul, botões
+"Recusar" e "Aceitar", link para `/privacidade/`). Não bloqueia a página: enquanto aberto, o
+`body` ganha espaço no fim (`html.zac-aberto`) para nada ficar escondido atrás dele, e some
+enquanto um campo de formulário está em foco (teclado do celular). Recusou: o Pixel não carrega
+e nenhum evento sai do navegador. Aceitou: carrega na hora. A escolha fica no `localStorage`
+(`zatti_consentimento`) por 180 dias; depois pergunta de novo. O aviso entra pelo próprio
+`rastreio.js`, então toda página que já tem o script tem o aviso.
 
 ## Verificação de domínio da Meta
 
@@ -52,14 +63,23 @@ Ignorar o campo não quebra nada.
 | `ViewContent` | `/raio-x-delivery/` (Mini Expert iFood), `/zatti-hub/`, `/livro/` | `vc-<uuid>` |
 | `Lead` | envio de qualquer `.checkout-form` | `lead-<id>` |
 | `InitiateCheckout` | antes de ir ao pagamento; `value` e `currency: "BRL"` só se o form tiver `data-valor` | `ic-<id>` |
+| `Purchase` | página de obrigado com `status=approved` (ou `collection_status`) e `payment_id` (ou `collection_id`) | `compra-<payment_id>` |
 
-O valor do produto vem do atributo `data-valor` do formulário (hoje só no Raio-X: `19.90`). Mudou o
-preço na página, mude o atributo. O navegador NÃO envia `Purchase`: a compra vai pelo servidor Vini,
-na Conversions API, com `event_id` = `"compra-<payment_id>"`. Para deduplicar Lead e
+Todos só com o Pixel ligado e aceito no aviso.
+
+O valor do InitiateCheckout vem do atributo `data-valor` do formulário (hoje no Mini Expert:
+`47.00`). Mudou o preço na página, mude o atributo.
+
+`Purchase`: o checkout do Vini (`src/zatti/checkout-site.js`) usa `back_urls.success` e `pending` =
+página de obrigado do produto e `auto_return: 'approved'`; o Mercado Pago volta com `payment_id`,
+`status`, `collection_id`, `collection_status`, `external_reference` e outros. Páginas e preços de
+tabela em `COMPRAS` do `rastreio.js`: `/raio-x-delivery/obrigado/` 47.00, `/zatti-hub/obrigado/` e
+`/zatti-hub/renovar/obrigado/` 718.80, `/livro/obrigado/` 37.00. Mudou o preço no Vini, mude aqui.
+Sai uma vez por `payment_id` neste navegador (`localStorage` `zatti_compras`). O servidor manda o
+mesmo `event_id` pela Conversions API (com o valor pago de fato) e a Meta deduplica. Consultoria
+não tem checkout no Vini, então `/consultoria/obrigado/` não envia Purchase. Para deduplicar Lead e
 InitiateCheckout no servidor, use os mesmos `event_id_lead` e `event_id_checkout` recebidos.
 
 ## Testes
 
-`node --test test/rastreio.test.js` (sem dependências; DOM mínimo falso).
-
-Pendente: não há banner de cookies. Avaliar antes de escalar anúncios (LGPD).
+`node --test test/rastreio.test.js test/consentimento.test.js` (sem dependências; DOM mínimo falso).
