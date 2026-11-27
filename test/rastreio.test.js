@@ -121,7 +121,7 @@ test("LGPD: antes do Aceitar o fbclid fica só no localStorage; o cookie sai no 
   z.escolher("aceito");
   const escritos = w.document.escritos.filter((c) => c.startsWith("_fbc="));
   assert.equal(escritos.length, 1);
-  assert.match(escritos[0], new RegExp("^_fbc=fb\.1\." + t0 + "\.CHEGOU;"), "timestamp da chegada, não do clique");
+  assert.match(escritos[0], new RegExp("^_fbc=fb\\.1\\." + t0 + "\\.CHEGOU;"), "timestamp da chegada, não do clique");
   // Recusou: nunca grava.
   const w2 = janela("https://zatticonsultoria.com.br/raio-x-delivery/?fbclid=NAO", { pixelId: "999", ativo: true });
   R.criar(w2).iniciar().escolher("recusado");
