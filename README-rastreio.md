@@ -34,8 +34,14 @@ tirando o comentário. A opção por registro TXT no DNS também serve e dispens
 
 `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid` e `origem` da URL,
 no `localStorage` (chave `zatti_rastreio`) por 30 dias. Campo a campo, o último valor não vazio
-vence; visita direta não apaga nada. Com `fbclid`, grava o cookie `_fbc` = `fb.1.<timestamp_ms>.<fbclid>`
-(90 dias, domínio `.zatticonsultoria.com.br`). O `_fbp` é criado pelo Pixel e só é lido.
+vence; visita direta não apaga nada. Com `fbclid`, guarda junto o `fbc` montado
+(`fb.1.<timestamp_ms da chegada>.<fbclid>`); a mesma `fbclid` de novo mantém o timestamp.
+
+O cookie `_fbc` (90 dias, domínio `.zatticonsultoria.com.br`) só é gravado depois do "Aceitar" do
+aviso de cookies, a partir do `fbc` guardado (timestamp da chegada, não do clique). Antes da
+escolha, ou com recusa, nenhum cookie é gravado: o `fbclid` fica só no `localStorage` do site, como
+as UTMs. Com o Pixel desligado na config (`ativo: false` ou `pixelId` vazio), o `_fbc` nunca é
+gravado. O `_fbp` é criado pelo Pixel e só é lido.
 
 ## Contrato do campo `rastreio` (para o Vini)
 

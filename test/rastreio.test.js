@@ -89,9 +89,9 @@ test("último toque com valor vence e visita direta não apaga", () => {
   assert.equal(d.utm_medium, null, "valor vazio não grava");
 });
 
-test("fbc no formato oficial, cookie de 90 dias no domínio do site; lê _fbp", () => {
+test("fbc no formato oficial, cookie de 90 dias no domínio do site só com aceite; lê _fbp", () => {
   const t0 = 1_700_000_000_123;
-  const w = janela("https://www.zatticonsultoria.com.br/raio-x-delivery/?fbclid=IwAR0xyz", null);
+  const w = janela("https://www.zatticonsultoria.com.br/raio-x-delivery/?fbclid=IwAR0xyz", { pixelId: "999", ativo: true }, comAceite());
   w.document.cookie = "_fbp=fb.1.1690000000000.987654";
   const z = R.criar(w, { agora: () => t0 }).iniciar();
   const escrito = w.document.escritos.find((c) => c.startsWith("_fbc="));
@@ -100,11 +100,42 @@ test("fbc no formato oficial, cookie de 90 dias no domínio do site; lê _fbp", 
   const d = z.dados();
   assert.equal(d.fbc, "fb.1.1700000000123.IwAR0xyz");
   assert.equal(d.fbp, "fb.1.1690000000000.987654");
-  // Mesma fbclid de novo: não troca o timestamp.
+  // Mesma fbclid de novo: não troca o timestamp nem regrava o cookie.
   R.criar(w, { agora: () => t0 + 5000 }).iniciar();
   assert.equal(w.document.escritos.filter((c) => c.startsWith("_fbc=")).length, 1);
   assert.equal(R.montarFbc("abc", 5), "fb.1.5.abc");
   assert.equal(R.dominioCookie("localhost"), null);
+});
+
+test("LGPD: antes do Aceitar o fbclid fica só no localStorage; o cookie sai no Aceitar com o timestamp da chegada", () => {
+  const t0 = 1_700_000_000_000;
+  let t = t0;
+  const w = janela("https://zatticonsultoria.com.br/raio-x-delivery/?fbclid=CHEGOU", { pixelId: "999", ativo: true });
+  const z = R.criar(w, { agora: () => t }).iniciar();
+  assert.equal(w.document.escritos.length, 0, "nenhum cookie antes da escolha");
+  const guardado = JSON.parse(w.localStorage.getItem("zatti_rastreio"));
+  assert.equal(guardado.campos.fbclid, "CHEGOU");
+  assert.equal(guardado.fbc, "fb.1." + t0 + ".CHEGOU");
+  assert.equal(z.dados().fbc, "fb.1." + t0 + ".CHEGOU", "fbc vai ao Vini a partir do localStorage");
+  t = t0 + 60000;
+  z.escolher("aceito");
+  const escritos = w.document.escritos.filter((c) => c.startsWith("_fbc="));
+  assert.equal(escritos.length, 1);
+  assert.match(escritos[0], new RegExp("^_fbc=fb\.1\." + t0 + "\.CHEGOU;"), "timestamp da chegada, não do clique");
+  // Recusou: nunca grava.
+  const w2 = janela("https://zatticonsultoria.com.br/raio-x-delivery/?fbclid=NAO", { pixelId: "999", ativo: true });
+  R.criar(w2).iniciar().escolher("recusado");
+  assert.equal(w2.document.escritos.length, 0);
+});
+
+test("pixel desligado na config: não grava _fbc nem com aceite", () => {
+  for (const cfg of [{ pixelId: "", ativo: false }, { pixelId: "999", ativo: false }, { pixelId: "", ativo: true }]) {
+    const w = janela("https://zatticonsultoria.com.br/raio-x-delivery/?fbclid=DESL", cfg, comAceite());
+    const z = R.criar(w).iniciar();
+    z.escolher("aceito");
+    assert.equal(w.document.escritos.length, 0);
+    assert.match(z.dados().fbc, /^fb\.1\.\d+\.DESL$/);
+  }
 });
 
 test("ativo: carrega o Pixel, PageView e ViewContent nas páginas de produto", () => {

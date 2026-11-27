@@ -1,6 +1,7 @@
 // Rastreio de anúncios do site (ver README-rastreio.md).
 // 1. Guarda no navegador, por 30 dias, os parâmetros de campanha da chegada (UTM, fbclid, origem).
-// 2. Gera o cookie _fbc (fb.1.<timestamp_ms>.<fbclid>) quando a visita chega com fbclid.
+// 2. Com fbclid, guarda no mesmo localStorage o fbc montado (fb.1.<timestamp_ms da chegada>.<fbclid>).
+//    O cookie _fbc só é gravado depois do "Aceitar" e com o Pixel ligado na config (LGPD).
 // 3. Só com window.ZATTI_RASTREIO = { pixelId: "...", ativo: true } E com o "Aceitar" do aviso de
 //    cookies (guardado 180 dias) carrega o Pixel da Meta. Recusou: o Pixel não carrega.
 // 4. Na página de obrigado com payment_id e status=approved do Mercado Pago, manda Purchase com
@@ -63,11 +64,14 @@
     Object.keys(novos || {}).forEach(function (n) { if (novos[n]) { campos[n] = novos[n]; mudou = true; } });
     if (!mudou) return base;
     var reg = { campos: campos, salvo_em: agora };
-    if (base && base.fbc) reg.fbc = base.fbc;
+    // fbc montado na chegada do fbclid; a mesma fbclid de novo mantém o timestamp da primeira chegada.
+    if (novos && novos.fbclid && !(base && base.fbc && fbclidDoFbc(base.fbc) === novos.fbclid)) reg.fbc = montarFbc(novos.fbclid, agora);
+    else if (base && base.fbc) reg.fbc = base.fbc;
     return reg;
   }
 
   function montarFbc(fbclid, agora) { return "fb.1." + agora + "." + fbclid; }
+  function fbclidDoFbc(fbc) { return String(fbc || "").split(".").slice(3).join("."); }
 
   function lerCookie(texto, nome) {
     var partes = String(texto || "").split(/;\s*/);
@@ -162,10 +166,13 @@
       try { win.localStorage.setItem(CHAVE, JSON.stringify(reg)); } catch (e) { /* fica só na memória */ }
     }
 
-    function gravarFbc(fbclid) {
+    // Cookie _fbc a partir do fbc guardado na chegada. Só é chamado com aceite e Pixel ligado.
+    function gravarCookieFbc() {
+      var reg = lerGuardado();
+      if (!valido(reg, relogio()) || !reg.fbc) return null;
+      var valor = reg.fbc;
       var atual = lerCookie(doc.cookie, "_fbc");
-      if (atual && atual.split(".").slice(3).join(".") === fbclid) return atual;
-      var valor = montarFbc(fbclid, relogio());
+      if (atual && fbclidDoFbc(atual) === fbclidDoFbc(valor)) return atual;
       var dom = dominioCookie(win.location.hostname);
       var cookie = "_fbc=" + valor + "; max-age=" + FBC_SEGUNDOS + "; path=/; SameSite=Lax";
       if (dom) cookie += "; domain=" + dom;
@@ -177,7 +184,6 @@
     function capturar() {
       var novos = lerParametros(win.location.search);
       var reg = mesclar(lerGuardado(), novos, relogio());
-      if (reg && novos.fbclid) reg.fbc = gravarFbc(novos.fbclid);
       gravar(reg);
       return reg;
     }
@@ -212,6 +218,7 @@
     function ligarPixel(c) {
       if (pixelLigado) return;
       pixelLigado = true;
+      try { gravarCookieFbc(); } catch (e) { /* segue sem o cookie */ }
       try { carregarPixel(c.pixelId); } catch (e) { return; }
       var produto = PRODUTOS[normalizarCaminho(win.location.pathname)];
       if (produto) api.evento("ViewContent", { content_name: produto, content_type: "product" }, api.novoId("vc"));
