@@ -1,8 +1,10 @@
 // Rastreio de anúncios do site (ver README-rastreio.md).
 // 1. Guarda no navegador, por 30 dias, os parâmetros de campanha da chegada (UTM, fbclid, origem).
 // 2. Gera o cookie _fbc (fb.1.<timestamp_ms>.<fbclid>) quando a visita chega com fbclid.
-// 3. Só com window.ZATTI_RASTREIO = { pixelId: "...", ativo: true } carrega o Pixel da Meta.
-// A compra (Purchase) não sai daqui: o servidor Vini envia pela Conversions API.
+// 3. Só com window.ZATTI_RASTREIO = { pixelId: "...", ativo: true } E com o "Aceitar" do aviso de
+//    cookies (guardado 180 dias) carrega o Pixel da Meta. Recusou: o Pixel não carrega.
+// 4. Na página de obrigado com payment_id e status=approved do Mercado Pago, manda Purchase com
+//    eventID "compra-<payment_id>", o mesmo que o servidor Vini manda pela Conversions API.
 (function (raiz, fabrica) {
   var api = fabrica();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -15,6 +17,17 @@
   var VALIDADE_MS = 30 * 24 * 60 * 60 * 1000;
   var FBC_SEGUNDOS = 90 * 24 * 60 * 60;
   var PARAMETROS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "origem"];
+  var CHAVE_CONSENTIMENTO = "zatti_consentimento";
+  var CONSENTIMENTO_MS = 180 * 24 * 60 * 60 * 1000;
+  var CHAVE_COMPRAS = "zatti_compras";
+  // Páginas de obrigado (back_url do checkout do Vini) com o produto e o preço de tabela.
+  // Mudou o preço no Vini, mude aqui também.
+  var COMPRAS = {
+    "/raio-x-delivery/obrigado/": { id: "raio-x-delivery", nome: "Mini Expert iFood", valor: 47.00 },
+    "/zatti-hub/obrigado/": { id: "zatti-hub", nome: "Zatti Hub - plano anual", valor: 718.80 },
+    "/zatti-hub/renovar/obrigado/": { id: "zatti-hub-renovacao", nome: "Zatti Hub - renovação anual", valor: 718.80 },
+    "/livro/obrigado/": { id: "livro", nome: "Livro Restaurante no Controle", valor: 37.00 },
+  };
   // Páginas de produto que disparam ViewContent (caminho normalizado com barra no fim).
   var PRODUTOS = {
     "/raio-x-delivery/": "Mini Expert iFood",
@@ -78,6 +91,43 @@
     caminho = String(caminho || "/").replace(/index\.html?$/, "");
     return caminho.slice(-1) === "/" ? caminho : caminho + "/";
   }
+
+  // Compra aprovada na volta do Mercado Pago (pura). Sem status approved ou sem id: null.
+  function compraDaUrl(busca, caminho) {
+    var produto = COMPRAS[normalizarCaminho(caminho)];
+    if (!produto) return null;
+    var p;
+    try { p = new URLSearchParams(busca || ""); } catch (e) { return null; }
+    var status = p.get("status") || p.get("collection_status");
+    var id = limpar(p.get("payment_id")) || limpar(p.get("collection_id"));
+    if (status !== "approved" || !id || !/^\d{1,30}$/.test(id)) return null;
+    return {
+      eventId: "compra-" + id,
+      params: { value: produto.valor, currency: "BRL", content_name: produto.nome, content_ids: [produto.id], content_type: "product" },
+    };
+  }
+
+  // Escolha do aviso de cookies ainda válida (pura): "aceito", "recusado" ou null.
+  function escolhaValida(reg, agora) {
+    if (!reg || (reg.escolha !== "aceito" && reg.escolha !== "recusado")) return null;
+    return reg.em && agora - reg.em <= CONSENTIMENTO_MS ? reg.escolha : null;
+  }
+
+  var CSS_AVISO = [
+    "#zatti-aviso-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:440px;",
+    "box-sizing:border-box;background:#0D1F2D;color:#F5F0E8;border:1px solid #1A3A52;border-radius:6px;",
+    "padding:14px 16px;font:14px/1.45 'DM Sans',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;",
+    "box-shadow:0 12px 28px -12px #0D1F2Dcc;}",
+    "#zatti-aviso-cookies p{margin:0 0 10px;color:#F5F0E8;}",
+    "#zatti-aviso-cookies a{color:#C9882A;text-decoration:underline;}",
+    "#zatti-aviso-cookies .zac-botoes{display:flex;gap:8px;justify-content:flex-end;}",
+    "#zatti-aviso-cookies button{font:inherit;font-weight:700;border-radius:4px;padding:8px 16px;cursor:pointer;min-height:40px;}",
+    "#zatti-aviso-cookies .zac-recusar{background:transparent;color:#F5F0E8;border:1px solid #F5F0E880;}",
+    "#zatti-aviso-cookies .zac-aceitar{background:#C9882A;color:#0D1F2D;border:1px solid #C9882A;}",
+    "#zatti-aviso-cookies button:focus-visible{outline:2px solid #F5F0E8;outline-offset:2px;}",
+    "html.zac-digitando #zatti-aviso-cookies{display:none;}",
+    "html.zac-aberto body{padding-bottom:var(--zac-altura,150px);}",
+  ].join("");
 
   function uuid() {
     try { if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID(); } catch (e) { /* segue */ }
@@ -146,8 +196,86 @@
       win.fbq("track", "PageView");
     }
 
+    function lerJson(chave) {
+      try { var t = win.localStorage.getItem(chave); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+    }
+    function gravarJson(chave, valor) {
+      try { win.localStorage.setItem(chave, JSON.stringify(valor)); return true; } catch (e) { return false; }
+    }
+
+    var escolhaMemoria = null; // reserva quando o localStorage não está disponível
+    function escolha() {
+      return escolhaValida(lerJson(CHAVE_CONSENTIMENTO), relogio()) || escolhaMemoria;
+    }
+
+    var pixelLigado = false;
+    function ligarPixel(c) {
+      if (pixelLigado) return;
+      pixelLigado = true;
+      try { carregarPixel(c.pixelId); } catch (e) { return; }
+      var produto = PRODUTOS[normalizarCaminho(win.location.pathname)];
+      if (produto) api.evento("ViewContent", { content_name: produto, content_type: "product" }, api.novoId("vc"));
+      api.compra();
+    }
+
+    function classe(acao, nome) {
+      var html = doc.documentElement;
+      if (html && html.classList) html.classList[acao](nome);
+    }
+
+    var aviso = null;
+    function fecharAviso() {
+      if (aviso && aviso.parentNode) aviso.parentNode.removeChild(aviso);
+      aviso = null;
+      classe("remove", "zac-aberto");
+    }
+
+    function mostrarAviso() {
+      if (aviso || !doc.body) return;
+      var estilo = doc.createElement("style");
+      estilo.textContent = CSS_AVISO;
+      (doc.head || doc.body).appendChild(estilo);
+      aviso = doc.createElement("div");
+      aviso.id = "zatti-aviso-cookies";
+      aviso.setAttribute("role", "region");
+      aviso.setAttribute("aria-label", "Aviso de cookies");
+      var texto = doc.createElement("p");
+      texto.appendChild(doc.createTextNode("Usamos o Pixel da Meta para medir os anúncios. Ele só roda se você aceitar. "));
+      var link = doc.createElement("a");
+      link.setAttribute("href", "/privacidade/");
+      link.textContent = "Política de privacidade";
+      texto.appendChild(link);
+      var botoes = doc.createElement("div");
+      botoes.className = "zac-botoes";
+      function botao(rotulo, nome, valor) {
+        var b = doc.createElement("button");
+        b.setAttribute("type", "button");
+        b.className = nome;
+        b.textContent = rotulo;
+        b.addEventListener("click", function () { api.escolher(valor); });
+        botoes.appendChild(b);
+      }
+      botao("Recusar", "zac-recusar", "recusado");
+      botao("Aceitar", "zac-aceitar", "aceito");
+      aviso.appendChild(texto);
+      aviso.appendChild(botoes);
+      doc.body.appendChild(aviso);
+      // Espaço no fim da página: o aviso nunca esconde de vez o botão de compra.
+      classe("add", "zac-aberto");
+      var html = doc.documentElement;
+      var alt = aviso.offsetHeight;
+      if (alt && html && html.style && html.style.setProperty) html.style.setProperty("--zac-altura", alt + 32 + "px");
+    }
+
+    // Com o teclado aberto no celular, o aviso sai da frente do formulário.
+    function ouvirDigitacao() {
+      function campo(ev) { var t = ev && ev.target && ev.target.tagName; return t === "INPUT" || t === "TEXTAREA" || t === "SELECT"; }
+      doc.addEventListener("focusin", function (ev) { if (campo(ev)) classe("add", "zac-digitando"); });
+      doc.addEventListener("focusout", function () { classe("remove", "zac-digitando"); });
+    }
+
     var api = {
-      ativo: function () { return config().ativo && typeof win.fbq === "function"; },
+      ativo: function () { return pixelLigado && config().ativo && typeof win.fbq === "function"; },
 
       dados: function () {
         var reg = lerGuardado();
@@ -179,13 +307,43 @@
 
       novoId: function (prefixo) { var id = uuid(); return prefixo ? prefixo + "-" + id : id; },
 
+      // "aceito", "recusado" ou null (ainda não escolheu ou passou de 180 dias).
+      consentimento: function () { return escolha(); },
+
+      escolher: function (valor) {
+        if (valor !== "aceito" && valor !== "recusado") return;
+        escolhaMemoria = valor;
+        gravarJson(CHAVE_CONSENTIMENTO, { escolha: valor, em: relogio() });
+        fecharAviso();
+        var c = config();
+        if (valor === "aceito" && c.ativo) ligarPixel(c);
+      },
+
+      // Purchase da volta do Mercado Pago, uma vez por payment_id neste navegador.
+      compra: function () {
+        var info = compraDaUrl(win.location.search, win.location.pathname);
+        if (!info) return false;
+        var feitas = lerJson(CHAVE_COMPRAS) || {};
+        if (feitas[info.eventId]) return false;
+        if (!api.evento("Purchase", info.params, info.eventId)) return false;
+        feitas[info.eventId] = relogio();
+        gravarJson(CHAVE_COMPRAS, feitas);
+        return true;
+      },
+
       iniciar: function () {
         try { capturar(); } catch (e) { /* captura nunca quebra a página */ }
         var c = config();
         if (!c.ativo) return api;
-        try { carregarPixel(c.pixelId); } catch (e) { return api; }
-        var produto = PRODUTOS[normalizarCaminho(win.location.pathname)];
-        if (produto) api.evento("ViewContent", { content_name: produto, content_type: "product" }, api.novoId("vc"));
+        var e = escolha();
+        if (e === "aceito") ligarPixel(c);
+        else if (e === null) {
+          try {
+            if (doc.body) mostrarAviso();
+            else doc.addEventListener("DOMContentLoaded", function () { mostrarAviso(); });
+            ouvirDigitacao();
+          } catch (err) { /* aviso nunca quebra a página */ }
+        }
         return api;
       },
     };
@@ -200,6 +358,10 @@
     lerCookie: lerCookie,
     dominioCookie: dominioCookie,
     normalizarCaminho: normalizarCaminho,
+    compraDaUrl: compraDaUrl,
+    escolhaValida: escolhaValida,
+    COMPRAS: COMPRAS,
+    CONSENTIMENTO_MS: CONSENTIMENTO_MS,
     PRODUTOS: PRODUTOS,
     VALIDADE_MS: VALIDADE_MS,
   };

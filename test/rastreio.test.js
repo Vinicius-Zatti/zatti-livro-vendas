@@ -14,6 +14,13 @@ function armazenamento() {
   return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
 }
 
+// Navegador que já clicou em "Aceitar" no aviso de cookies.
+function comAceite() {
+  const st = armazenamento();
+  st.setItem("zatti_consentimento", JSON.stringify({ escolha: "aceito", em: Date.now() }));
+  return st;
+}
+
 function documentoFalso() {
   const jar = {};
   const escritos = [];
@@ -101,7 +108,7 @@ test("fbc no formato oficial, cookie de 90 dias no domínio do site; lê _fbp", 
 });
 
 test("ativo: carrega o Pixel, PageView e ViewContent nas páginas de produto", () => {
-  const w = janela("https://zatticonsultoria.com.br/raio-x-delivery/", { pixelId: "999", ativo: true });
+  const w = janela("https://zatticonsultoria.com.br/raio-x-delivery/", { pixelId: "999", ativo: true }, comAceite());
   R.criar(w).iniciar();
   assert.equal(typeof w.fbq, "function");
   assert.equal(w.document.scripts[0].src, "https://connect.facebook.net/en_US/fbevents.js");
@@ -111,7 +118,7 @@ test("ativo: carrega o Pixel, PageView e ViewContent nas páginas de produto", (
   assert.equal(fila[2][1], "ViewContent");
   assert.equal(fila[2][2].content_name, "Mini Expert iFood");
   assert.match(fila[2][3].eventID, /^vc-/);
-  const w2 = janela("https://zatticonsultoria.com.br/blog/", { pixelId: "999", ativo: true });
+  const w2 = janela("https://zatticonsultoria.com.br/blog/", { pixelId: "999", ativo: true }, comAceite());
   R.criar(w2).iniciar();
   assert.equal(w2.fbq.queue.length, 2, "fora de produto: só init e PageView");
   assert.equal(R.normalizarCaminho("/livro/index.html"), "/livro/");
@@ -170,7 +177,7 @@ function montarPagina({ url, rastreio, checkoutOk = true, campos, atributos }) {
   ctx.location = location;
   ctx.window.location = location;
   if (rastreio) {
-    const w = janela(url, rastreio.config);
+    const w = janela(url, rastreio.config, comAceite());
     if (rastreio.config && rastreio.config.ativo) w.fbq = (...a) => fbq.push(a);
     ctx.ZattiRastreio = R.criar(w).iniciar();
   }
@@ -232,7 +239,7 @@ test("ativo: Lead e InitiateCheckout chamam fbq com eventID e valor BRL", async 
   const ic = simples(eventos.find((e) => e[1] === "InitiateCheckout"));
   assert.deepEqual(lead, ["track", "Lead", { content_name: "Raio-X do Delivery" }, { eventID: r.event_id_lead }]);
   assert.deepEqual(ic, ["track", "InitiateCheckout", { content_name: "Raio-X do Delivery", value: 47, currency: "BRL" }, { eventID: r.event_id_checkout }]);
-  assert.equal(eventos.some((e) => e[1] === "Purchase"), false, "navegador não envia Purchase");
+  assert.equal(eventos.some((e) => e[1] === "Purchase"), false, "fora da página de obrigado não há Purchase");
   assert.equal(p.location.href, "https://mp.test/ip");
 });
 
