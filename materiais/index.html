@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Materiais | Vinícius Zanetti</title>
+<meta name="description" content="Materiais curtos de Vinícius Zanetti para quem vende no iFood.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/materiais.css">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<script defer src="/assets/rastreio-config.js"></script>
+<script defer src="/assets/rastreio.js"></script>
+</head>
+<body>
+<!--
+  Página modelo dos materiais das iscas do Direct. Padrão de cada material:
+  /materiais/<palavra>/index.html (copie /materiais/mapa/ e troque título, texto e lista).
+  Regras: meta robots noindex, fora do sitemap.xml, CTA discreto para
+  /raio-x-delivery/?origem=material-<palavra>, rodapé dizendo que é independente do iFood.
+  Depois de criar: python scripts/incluir-rastreio.py (inclui o rastreio no head).
+-->
+<header class="mt-topo"><div class="linha"><a href="/" aria-label="Zatti, página inicial"><img src="/assets/marca/assinatura-zatti.svg" alt="Zatti" width="131" height="46"></a></div></header>
+
+<main class="mt-corpo">
+  <p class="mt-selo">Materiais</p>
+  <h1>Materiais para quem vende no iFood</h1>
+  <p class="mt-lede">Leituras curtas, de uma tela só, para você abrir o portal da sua loja sabendo o que olhar.</p>
+  <ul class="mt-lista">
+    <li><h3><a href="/materiais/mapa/">Mapa de uma página do portal do iFood</a></h3><p>As telas que importam, o que cada uma mostra e a pergunta que ela responde.</p></li>
+    <li><h3><a href="/materiais/funil/">O funil do cardápio</a></h3><p>As cinco etapas do pedido e onde conferir primeiro em cada perda.</p></li>
+    <li><h3><a href="/materiais/taxa/">Lista de conferência das cobranças do iFood</a></h3><p>Cada linha que sai das suas vendas e onde ver no Financeiro.</p></li>
+  </ul>
+</main>
+
+<footer class="mt-rodape"><div class="linha">
+  <p>Vinícius Zanetti · <a href="https://www.instagram.com/viniciusczanetti/" target="_blank" rel="noopener">@viniciusczanetti</a> · Zatti Consultoria</p>
+  <p>Material independente, sem vínculo com o iFood. <a href="/privacidade/">Privacidade</a></p>
+</div></footer>
+</body>
+</html>

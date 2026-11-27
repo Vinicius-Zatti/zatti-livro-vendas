@@ -92,4 +92,13 @@ InitiateCheckout no servidor, use os mesmos `event_id_lead` e `event_id_checkout
 
 ## Testes
 
-`node --test test/rastreio.test.js test/consentimento.test.js` (sem dependências; DOM mínimo falso).
+`node --test test/rastreio.test.js test/consentimento.test.js test/materiais.test.js` (sem
+dependências; DOM mínimo falso). Depois de criar página: `python scripts/incluir-rastreio.py` e
+`python scripts/incluir-rastreio.py --checar`.
+
+## Materiais das iscas do Direct
+
+`/materiais/` (índice) e `/materiais/<palavra>/index.html`, com `assets/materiais.css`. Todos com
+`noindex`, fora do `sitemap.xml`, rastreio no head e CTA para `/raio-x-delivery/?origem=material-<palavra>`
+(a `origem` fica guardada e vai no campo `rastreio`). Página nova: copie `/materiais/mapa/`,
+inclua no índice e rode o script do rastreio.
