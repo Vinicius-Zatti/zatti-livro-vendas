@@ -72,13 +72,14 @@ function enviarLeadVini(form, produtoPadrao, signal, rastreio) {
 }
 
 // Pede ao Vini o link do Checkout Pro. Devolve o init_point, ou null em até ~3 s.
-function criarCheckout(produto, leadId, rastreio) {
+// atualizacoes: order bump do Mini Expert (27/11/2026), caixa "atualizacoes" marcada no formulário.
+function criarCheckout(produto, leadId, rastreio, atualizacoes) {
   var controller = "AbortController" in window ? new AbortController() : null;
   var timer = setTimeout(function () { if (controller) controller.abort(); }, 3000);
   return fetch(VINI_CHECKOUT_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ produto: produto, lead_id: leadId || undefined, rastreio: rastreio || undefined }),
+    body: JSON.stringify({ produto: produto, lead_id: leadId || undefined, rastreio: rastreio || undefined, atualizacoes: atualizacoes ? true : undefined }),
     signal: controller ? controller.signal : undefined,
   })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -140,10 +141,14 @@ document.addEventListener("DOMContentLoaded", function () {
         var produto = form.getAttribute("data-produto");
         if (redirect) {
           btn.textContent = "Abrindo o pagamento...";
-          var checkout = produto ? criarCheckout(produto, leadId, rastreio) : Promise.resolve(null);
+          var caixaBump = form.querySelector('input[name="atualizacoes"]');
+          var comBump = !!(caixaBump && caixaBump.checked);
+          var checkout = produto ? criarCheckout(produto, leadId, rastreio, comBump) : Promise.resolve(null);
           checkout.then(function (url) {
             var ic = { content_name: String(nomeProduto) };
             var valor = valorDoForm(form);
+            var valorBump = parseFloat(String(form.getAttribute("data-valor-bump") || "").replace(",", "."));
+            if (valor && comBump && valorBump > 0) valor = Math.round((valor + valorBump) * 100) / 100;
             if (valor) { ic.value = valor; ic.currency = "BRL"; }
             var disparou = eventoPixel("InitiateCheckout", ic, rastreio && rastreio.event_id_checkout);
             // Com o Pixel ligado, uma pausa curta para o evento sair antes de trocar de página.

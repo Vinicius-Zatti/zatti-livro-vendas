@@ -123,10 +123,11 @@
     <div class="faq">
       <details><summary>Preciso saber analisar os números?</summary><p>Não. Ele mostra o número, explica o que significa e recomenda o que fazer. Você aprende durante a leitura, com os dados da sua loja.</p></details>
       <details><summary>O que preciso ter para usar?</summary><p>Computador com Google Chrome, acesso ao Portal do Parceiro e Claude Pro, que custa US$ 20 por mês, pagos à parte para a Anthropic. O Mini Expert não funciona no celular.</p></details>
+      <details><summary>E quando o iFood mudar as telas?</summary><p>Na hora da compra, você pode somar as atualizações por 12 meses, por mais R$ 4,90. Quando o iFood mudar uma tela que o Mini Expert lê, a versão nova chega no seu WhatsApp. Sem essa opção, o Mini Expert continua seu, na versão que você comprou.</p></details>
       <details><summary>Pago R$ 47 todo mês?</summary><p>Não. Os R$ 47 são um pagamento único pelo Mini Expert. Você pode repetir a análise todo mês, mantendo os requisitos de uso. A assinatura do Claude é separada.</p></details>
       <details><summary>Ele diz se devo desligar anúncio ou promoção?</summary><p>Ele recomenda manter, ajustar ou pausar com base nos dados disponíveis e explica o motivo. Você decide e faz a mudança. Retorno em vendas não é lucro: para avaliar a margem, também entram os custos dos produtos e as demais despesas.</p></details>
       <details><summary>Vocês recebem os números da minha loja?</summary><p>Você usa o Mini Expert na sua conta do Claude. Ele não manda o relatório para mim nem para a equipe da Zatti. A análise usa o Claude, da Anthropic.</p></details>
-      <details><summary>E se eu travar na instalação ou não gostar?</summary><p>Você tem suporte de instalação pelo WhatsApp. Diga em qual passo travou. Se mandar print, esconda senhas e códigos. Você também tem 7 dias para pedir o dinheiro de volta.</p></details>
+      <details><summary>E se eu travar na instalação ou não gostar?</summary><p>Você tem suporte de instalação pelo WhatsApp e no grupo dos compradores, onde eu respondo as dúvidas. Diga em qual passo travou. Se mandar print, esconda senhas e códigos. Você também tem 7 dias para pedir o dinheiro de volta.</p></details>
       <details><summary>Funciona no 99Food?</summary><p>O foco desta versão é o iFood. A leitura do 99Food ainda não foi conferida em todas as telas, então não compre contando com essa cobertura.</p></details>
       <details><summary>É um produto oficial do iFood?</summary><p>Não. É um produto independente da Zatti, criado com meu roteiro de análise, sem vínculo ou parceria com o iFood.</p></details>
     </div>
@@ -147,13 +148,14 @@
   <button class="modal-close" type="button" aria-label="Fechar">×</button>
   <p class="eyebrow">Falta pouco</p>
   <h3 id="modal-rx-titulo">Preencha para ir ao pagamento</h3>
-  <form class="checkout-form" data-produto="raio-x-delivery" data-valor="47.00" data-redirect="https://wa.me/5511963898411?text=Quero%20o%20Raio-X%20do%20Delivery">
+  <form class="checkout-form" data-produto="raio-x-delivery" data-valor="47.00" data-valor-bump="4.90" data-redirect="https://wa.me/5511963898411?text=Quero%20o%20Raio-X%20do%20Delivery">
     <input type="hidden" name="produto" value="Raio-X do Delivery">
     <div class="field"><label for="rx-nome">Nome</label><input id="rx-nome" type="text" name="nome" autocomplete="name" required></div>
     <div class="field"><label for="rx-negocio">Nome do restaurante</label><input id="rx-negocio" type="text" name="negocio" autocomplete="organization" maxlength="80" required></div>
     <div class="field"><label for="rx-whatsapp">WhatsApp com DDD (o arquivo chega aqui)</label><input id="rx-whatsapp" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" required></div>
     <div class="field"><label for="rx-email">E-mail</label><input id="rx-email" type="email" name="email" autocomplete="email" maxlength="254" required></div>
     <div class="field"><label for="rx-faturamento_atual">Faturamento médio hoje por mês</label><select id="rx-faturamento_atual" name="faturamento_atual" required><option value="" disabled selected>Escolha uma faixa</option><option>Até R$50 mil</option><option>R$50 a 100 mil</option><option>R$100 a 200 mil</option><option>R$200 a 500 mil</option></select></div>
+    <label class="bump"><input type="checkbox" name="atualizacoes" value="sim"> <span><b>Quero as atualizações por 12 meses: + R$ 4,90.</b> Quando o iFood mudar as telas, a versão nova chega no seu WhatsApp. Sem essa opção, o Mini Expert continua seu, na versão que você comprou.</span></label>
     <label class="aceite"><input type="checkbox" name="aceite" value="sim" required> <span>Aceito receber o arquivo, o guia e o contato da Zatti no WhatsApp, conforme a <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
     <button class="btn btn-block" type="submit">Continuar para o pagamento</button>
     <p class="form-note">Pagamento seguro pelo Mercado Pago. O arquivo e o guia chegam no seu WhatsApp depois da aprovação.</p>

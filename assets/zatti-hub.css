@@ -184,6 +184,8 @@ body.dark-theme .band-light .product-card h3{color:var(--cream);}
 .founder-prova{font-size:14px;font-weight:700;color:var(--amber) !important;margin-top:8px;}
 @media(max-width:600px){.founder-row{flex-direction:column;align-items:flex-start;}}
 /* Aceite dos termos no formulário de compra do app (15/10/2026). */
+.lead-modal .bump{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--ink-soft);margin:6px 0 12px;padding:12px;border:1px dashed #C9882A;border-radius:10px;}
+.lead-modal .bump input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:#C9882A;}
 .lead-modal .aceite{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--ink-soft);}
 .lead-modal .aceite input{margin-top:3px;width:18px;height:18px;flex:0 0 18px;}
 .lead-modal .aceite a{color:inherit;text-decoration:underline;}
