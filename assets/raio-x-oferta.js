@@ -1,14 +1,8 @@
-// Condição de lançamento da página do Mini Expert iFood (página de vendas v2, 28/11/2026).
-// O cronômetro conta até uma data fixa, igual para todo visitante. Nunca reinicia por visita.
-// Antes do prazo: mostra o que tem [data-lancamento] (preço riscado, cronômetro, "termina em").
-// Depois do prazo, ou com data inválida: esconde tudo isso e a página só mostra o preço atual.
-// Sem JS, os blocos [data-lancamento] ficam escondidos (atributo hidden no HTML): nada fala em "acaba".
-
-// PENDENTE DE DECISÃO DO VINÍCIUS: data real do fim do lançamento (o plano v2 propõe 20/12/2026).
-var PRAZO = "2026-12-20T23:59:00-03:00";
-// PENDENTE DE DECISÃO DO VINÍCIUS: preço a partir do dia seguinte ao prazo (o plano v2 deixa R$ 97 ou R$ 67).
-// Só pode ir ao ar se o preço mudar de fato no Mercado Pago e no Vini quando o prazo passar.
-var PRECO_DEPOIS = "R$ 97";
+// Condição especial da página do Mini Expert iFood (página de vendas v2, 28/11/2026).
+// Ordem de Vinícius (28/11, 13h33): cronômetro de 15 minutos que começa toda vez que a pessoa abre a página.
+// Mostra o que tem [data-lancamento] (preço riscado, cronômetro). Ao zerar, fica em 00:00.
+// Sem JS, os blocos [data-lancamento] ficam escondidos (atributo hidden no HTML).
+var DURACAO_MS = 15 * 60 * 1000;
 
 (function (raiz, fabrica) {
   var api = fabrica();
@@ -18,49 +12,29 @@ var PRECO_DEPOIS = "R$ 97";
     if (raiz.document) raiz.document.addEventListener("DOMContentLoaded", function () { api.iniciar(raiz.document); });
   }
 })(typeof window !== "undefined" ? window : this, function () {
-  function prazoMs(prazo) {
-    var t = Date.parse(prazo);
-    return isFinite(t) ? t : null;
-  }
-
-  // Quanto falta, em partes inteiras. null quando o prazo é inválido ou já passou.
-  function restante(agora, prazo) {
-    var fim = prazoMs(prazo);
-    if (fim === null) return null;
-    var ms = fim - agora;
-    if (ms <= 0) return null;
-    var s = Math.floor(ms / 1000);
-    return { dias: Math.floor(s / 86400), horas: Math.floor((s % 86400) / 3600), minutos: Math.floor((s % 3600) / 60), segundos: s % 60 };
-  }
-
-  // "20/12, às 23h59", lido direto da constante (o horário já vem no fuso de Brasília).
-  function prazoTexto(prazo) {
-    var m = /^\d{4}-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(prazo));
-    return m ? m[2] + "/" + m[1] + ", às " + m[3] + "h" + m[4] : "";
+  // Quanto falta dos 15 minutos contados desde a abertura da página. Nunca negativo.
+  function restante(agora, inicio) {
+    var ms = Math.max(0, inicio + DURACAO_MS - agora);
+    var s = Math.ceil(ms / 1000);
+    return { minutos: Math.floor(s / 60), segundos: s % 60, zerou: ms === 0 };
   }
 
   function dois(n) { return (n < 10 ? "0" : "") + n; }
 
-  function aplicar(doc, agora, prazo, precoDepois) {
-    var r = restante(agora, prazo);
-    var ativo = r !== null;
-    doc.querySelectorAll("[data-lancamento]").forEach(function (el) { el.hidden = !ativo; });
-    doc.querySelectorAll("[data-pos-lancamento]").forEach(function (el) { el.hidden = ativo; });
-    if (!ativo) return false;
-    doc.querySelectorAll("[data-preco-depois]").forEach(function (el) { el.textContent = precoDepois; });
-    doc.querySelectorAll("[data-prazo-texto]").forEach(function (el) { el.textContent = prazoTexto(prazo); });
+  function aplicar(doc, agora, inicio) {
+    var r = restante(agora, inicio);
+    doc.querySelectorAll("[data-lancamento]").forEach(function (el) { el.hidden = false; });
+    doc.querySelectorAll("[data-pos-lancamento]").forEach(function (el) { el.hidden = true; });
     doc.querySelectorAll("[data-contador]").forEach(function (el) {
-      var partes = { d: r.dias, h: dois(r.horas), m: dois(r.minutos), s: dois(r.segundos) };
-      Object.keys(partes).forEach(function (k) {
-        var alvo = el.querySelector("[data-" + k + "]");
-        if (alvo) alvo.textContent = String(partes[k]);
-      });
+      var m = el.querySelector("[data-m]"), s = el.querySelector("[data-s]");
+      if (m) m.textContent = dois(r.minutos);
+      if (s) s.textContent = dois(r.segundos);
     });
-    return true;
+    return !r.zerou;
   }
 
   function iniciar(doc) {
-    // Barra fixa com preço e botão: aparece depois que o topo sai da tela (com ou sem prazo ativo).
+    // Barra fixa com preço e botão: aparece depois que o topo sai da tela.
     var barra = doc.querySelector(".rx-barra");
     var topo = doc.getElementById("topo");
     if (barra && topo && typeof IntersectionObserver !== "undefined") {
@@ -70,10 +44,11 @@ var PRECO_DEPOIS = "R$ 97";
         doc.body.classList.toggle("rx-barra-on", mostrar);
       }).observe(topo);
     }
-    var tick = function () { return aplicar(doc, Date.now(), PRAZO, PRECO_DEPOIS); };
+    var inicio = Date.now();
+    var tick = function () { return aplicar(doc, Date.now(), inicio); };
     if (!tick()) return;
     var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000);
   }
 
-  return { PRAZO: PRAZO, PRECO_DEPOIS: PRECO_DEPOIS, restante: restante, prazoTexto: prazoTexto, aplicar: aplicar, iniciar: iniciar };
+  return { DURACAO_MS: DURACAO_MS, restante: restante, aplicar: aplicar, iniciar: iniciar };
 });
