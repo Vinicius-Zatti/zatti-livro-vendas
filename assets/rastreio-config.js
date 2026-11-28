@@ -1,4 +1,4 @@
 // Configuração do rastreio de anúncios (ver README-rastreio.md).
-// Para ligar o Pixel da Meta: cole o ID do Pixel em pixelId e troque ativo para true.
+// Pixel "Zatti Consultoria - site" (Conta 01), ligado em 28/11/2026 para o lançamento do Mini Expert.
 // Com pixelId vazio ou ativo false, nada é carregado da Meta. A captura de UTM continua.
-window.ZATTI_RASTREIO = { pixelId: "", ativo: false };
+window.ZATTI_RASTREIO = { pixelId: "3271910389684934", ativo: true };
