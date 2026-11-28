@@ -134,3 +134,10 @@ body.pagina-raio-x footer.rodape{padding-bottom:110px;}
   .rx-caixa-preco .rx-btn-grande{font-size:15.5px;padding:17px 12px;}
   .rx-selo{margin-left:8px;}
 }
+.rx-hero-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;max-width:52ch;}
+.rx-hero-lista li{position:relative;padding-left:28px;color:var(--cream);font-size:17px;line-height:1.45;}
+.rx-hero-lista li::before{content:"¹3";position:absolute;left:2px;top:0;color:var(--amber-light);font-weight:700;}
+.pagina-raio-x .rx-exemplo-acao{margin:28px auto 0;max-width:640px;background:#fff;border:1px solid #0D1F2D1f;border-left:4px solid var(--amber);border-radius:0 14px 14px 0;padding:18px 20px;}
+.pagina-raio-x .rx-exemplo-acao p{margin:0;color:var(--ink);}
+.pagina-raio-x .rx-exemplo-acao .rx-exemplo-rotulo{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-dark);font-weight:700;margin-bottom:8px;}
+.pagina-raio-x .rx-exemplo-acao span{display:block;margin-top:10px;font-size:14.5px;color:var(--ink-soft);}
