@@ -4,50 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mini Expert iFood | Vinícius Zanetti</title>
-<meta name="description" content="O Mini Expert entra no portal da sua loja, traz o relatório, ensina você a ler os números e recomenda o que fazer primeiro. Vale R$ 97, no lançamento sai por R$ 47.">
+<meta name="description" content="O Mini Expert lê o Portal do Parceiro da sua loja, explica os números e entrega as 3 ações da semana, com o número que mostra se funcionou. Pagamento único de R$ 47 no lançamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 <link rel="stylesheet" href="/assets/zatti-hub.css?v=20261127">
 <link rel="stylesheet" href="/assets/marca.css">
-<link rel="stylesheet" href="/assets/raio-x-delivery.css">
+<link rel="stylesheet" href="/assets/raio-x-delivery.css?v=20261128">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <script defer src="/assets/rastreio-config.js"></script>
 <script defer src="/assets/rastreio.js"></script>
+<script defer src="/assets/raio-x-oferta.js?v=20261128"></script>
 </head>
 <body class="dark-theme pagina-livro pagina-raio-x">
 
+<div class="rx-faixa" data-lancamento hidden>
+  <div class="wrap">
+    <span>Preço de lançamento: <b>R$ 47</b> até <span data-prazo-texto>20/12, às 23h59</span>. Depois, <span data-preco-depois>R$ 97</span>.</span>
+    <span class="rx-contador-mini" data-contador aria-label="Tempo que falta para acabar o preço de lançamento"><span data-d>0</span>d <span data-h>00</span>h <span data-m>00</span>m <span data-s>00</span>s</span>
+  </div>
+</div>
+
 <nav>
   <div class="nav-row">
-    <a class="wordmark wordmark-logo" href="/" aria-label="Zatti"><img class="logo-plano" src="/assets/marca/assinatura-zatti.svg" alt="Zatti" width="131" height="46"></a>
-    <ul class="nav-links">
-      <li><a href="/livro/">Livro</a></li>
-      <li><a href="/zatti-hub/">Zatti Hub</a></li>
-      <li><a href="/consultoria/">Consultoria</a></li>
-    </ul>
-    <a class="btn nav-cta" href="/raio-x-delivery/#oferta" style="padding:11px 20px;font-size:13.5px;">Quero o Mini Expert</a>
-    <button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
-  </div>
-  <div class="nav-mobile">
-    <a href="/">Início</a>
-    <a href="/livro/">Livro</a>
-    <a href="/zatti-hub/">Zatti Hub</a>
-    <a href="/consultoria/">Consultoria</a>
+    <span class="wordmark wordmark-logo"><img class="logo-plano" src="/assets/marca/assinatura-zatti.svg" alt="Zatti" width="131" height="46"></span>
+    <a class="btn nav-cta" href="#oferta" style="padding:11px 20px;font-size:13.5px;">Quero o meu Mini Expert</a>
   </div>
 </nav>
 
 <header class="hero band hero-hub" id="topo">
   <div class="wrap rx-hero-grid">
     <div class="fade-up">
-      <span class="badge-pill"><span class="dot"></span>Mini Expert iFood por Vinícius Zanetti</span>
-      <h1 class="h1-page">Você só abre o iFood para ver o repasse porque não sabe o que olhar?</h1>
-      <p class="lede hero-sub">O Mini Expert entra no portal da sua loja, traz o relatório, ensina você a ler os números e recomenda o que fazer primeiro.</p>
-      <p>Eu coloquei meu roteiro de análise num analista de IA que você usa no seu Claude. Ele lê vendas, anúncios, promoções e taxas. Depois entrega 3 ações em ordem de dinheiro em jogo, com o número que você vai acompanhar para saber se funcionou.</p>
-      <p><b>Você roda, entende, decide e repete todo mês.</b></p>
-      <div class="hero-actions">
-        <a class="btn" href="#oferta">Quero o Mini Expert por R$ 47</a>
+      <span class="badge-pill"><span class="dot"></span>Mini Expert iFood · por Vinícius Zanetti</span>
+      <h1 class="h1-page">O dinheiro que escapa do seu iFood está nas telas que você não abre.</h1>
+      <p class="lede hero-sub">Eu coloquei o meu roteiro de análise num analista de IA que roda no seu Claude. Ele lê o seu Portal do Parceiro e mostra onde o cliente desiste, o que anúncio e promoção devolveram e as 3 ações da semana, cada uma com o número que diz se funcionou.</p>
+      <div class="rx-preco-hero">
+        <s class="rx-riscado" data-lancamento hidden><span data-preco-depois>R$ 97</span></s>
+        <span class="rx-preco-grande">R$ 47</span>
+        <span class="rx-preco-nota"><span data-lancamento hidden>no lançamento, até <span data-prazo-texto>20/12, às 23h59</span></span><span class="rx-sem-prazo">pagamento único</span></span>
       </div>
+      <div class="hero-actions">
+        <a class="btn rx-btn-grande" href="#oferta">Quero o meu Mini Expert por R$ 47</a>
+      </div>
+      <p class="microcopy">Pagamento único · 7 dias de garantia · Mercado Pago</p>
       <div class="founder-chip"><img src="/assets/vinicius.jpeg" alt="Vinícius Zanetti" width="56" height="56"><div><b>Vinícius Zanetti</b><span>12 negócios com gestão implementada · +20 restaurantes com acompanhamento estratégico</span></div></div>
     </div>
     <figure class="rx-print rx-print-hero">
@@ -57,68 +57,148 @@
   </div>
 </header>
 
-<section class="band" id="oferta">
-  <div class="wrap reveal">
-    <div class="offer-box">
-      <p class="eyebrow">Oferta de lançamento</p>
-      <p class="rx-de">Vale R$ 97. No lançamento, sai por</p>
-      <div class="offer-price">R$ 47</div>
-      <p class="offer-sub">Pagamento único pelo Mini Expert.</p>
-      <p class="rx-oferta-req">Para usar, você precisa de computador com Google Chrome, acesso ao Portal do Parceiro do iFood e Claude Pro. A assinatura do Claude custa US$ 20 por mês, pagos à parte para a Anthropic. Não funciona no celular.</p>
-      <button class="btn btn-block" type="button" data-open="modal-raio-x">Quero o Mini Expert por R$ 47</button>
-      <p class="microcopy">7 dias para pedir o dinheiro de volta. Pagamento pelo Mercado Pago.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band band-light" id="caso">
+<section class="band band-light" id="dor">
   <div class="wrap container-narrow reveal">
-    <p class="eyebrow"><span class="n">01</span>Caso real</p>
-    <h2 class="h2-section">Olha o que aparece quando você sabe onde olhar</h2>
-    <p class="mt-md">Numa hamburgueria que eu acompanho, em setembro de 2026, foram 154 revisões de pedido e 65 pedidos concluídos.</p>
-    <div class="rx-requisito">
-      <p>Fazendo a conta, <b>42% das revisões viraram pedido. Na comparação com a concorrência mostrada pelo iFood, eram 67%.</b></p>
-    </div>
-    <p class="mt-md">A diferença estava na passagem da revisão para a compra. Esse número mostrava onde investigar. Não dizia, sozinho, por que o cliente desistiu.</p>
-    <p>É esse roteiro de leitura que eu coloquei no Mini Expert: olhar o número, explicar o que ele mostra e recomendar o próximo passo.</p>
+    <p class="eyebrow">Se você tem loja no iFood</p>
+    <h2 class="h2-section">Talvez você se reconheça em alguma destas.</h2>
+    <ul class="rx-dores">
+      <li>Você entra no portal para conferir o repasse e sai. As outras telas ficam para depois, e o depois não chega.</li>
+      <li>Você liga uma promoção porque o concorrente ligou, sem saber se ela trouxe cliente novo ou só deu desconto para quem já ia comprar.</li>
+      <li>Você paga anúncio e não sabe quanto custou cada pedido que veio dele.</li>
+      <li>Você vende mais num mês, o caixa não acompanha, e ninguém mostra onde a diferença ficou.</li>
+      <li>Você sabe que os números estão lá. Só não sabe por qual tela começar nem o que fazer com o que vê.</li>
+    </ul>
+    <p class="rx-virada">Isso não é falta de esforço. O portal mostra muita coisa e ninguém te ensinou a ordem de leitura. <b>É essa ordem que eu uso nos restaurantes que acompanho, e foi ela que eu coloquei no Mini Expert.</b></p>
   </div>
 </section>
 
-<section class="band" id="entrega">
-  <div class="wrap reveal">
-    <p class="eyebrow"><span class="n">02</span>Entrega</p>
-    <h2 class="h2-section measure-loose">O que você recebe</h2>
-    <div class="feature-grid">
-      <div class="feature"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></span><h3>O Mini Expert para instalar no seu Claude</h3><p>Com meu roteiro de análise do delivery.</p></div>
-      <div class="feature"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg></span><h3>Guia de instalação com prints</h3><p>Mostrando cada passo.</p></div>
-      <div class="feature"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Relatório da sua loja</h3><p>Com vendas, etapas do pedido, cardápio, cancelamentos, avaliações, anúncios, promoções e taxas.</p></div>
-      <div class="feature"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><h3>3 ações para a semana</h3><p>Começando pelo dinheiro em jogo. Cada uma diz o que fazer, em qual tela e qual número acompanhar.</p></div>
-      <div class="feature feature-main"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><h3>Suporte de instalação pelo WhatsApp</h3><p>Depois da aprovação do pagamento, você recebe o arquivo e o guia pelo WhatsApp.</p></div>
+<section class="band" id="caso">
+  <div class="wrap container-narrow reveal">
+    <p class="eyebrow">Caso real</p>
+    <h2 class="h2-section">154 clientes chegaram à revisão do pedido. Só 65 compraram.</h2>
+    <p class="mt-md">Numa hamburgueria que eu acompanho, em setembro de 2026.</p>
+    <div class="rx-numeros">
+      <div><span class="rx-num">154</span><span class="rx-num-lbl">revisões de pedido</span></div>
+      <div><span class="rx-num">65</span><span class="rx-num-lbl">pedidos concluídos</span></div>
+      <div class="rx-num-destaque"><span class="rx-num">42%</span><span class="rx-num-lbl">viraram pedido nessa loja</span></div>
+      <div><span class="rx-num">67%</span><span class="rx-num-lbl">na concorrência mostrada pelo iFood</span></div>
     </div>
-    <div class="rx-galeria">
-      <figure class="rx-print"><div class="rx-tela"><img src="/assets/raio-x-delivery/exemplo-funil.jpg" alt="Etapas do pedido em um relatório de exemplo, com a etapa de maior perda destacada" width="900" height="890" loading="lazy"></div><figcaption>Etapas do pedido</figcaption></figure>
-      <figure class="rx-print"><div class="rx-tela"><img src="/assets/raio-x-delivery/exemplo-acoes.jpg" alt="As 3 ações da semana de um relatório de exemplo" width="840" height="2891" loading="lazy"></div><figcaption>As 3 ações da semana</figcaption></figure>
+    <p class="mt-md">A loja perdia o cliente no fim, na passagem da revisão para a compra. Esse número não diz sozinho por que o cliente desistiu. Mas mostra onde investigar primeiro, em vez de mexer em tudo ao mesmo tempo.</p>
+    <p><b>É esse tipo de leitura que o Mini Expert faz no seu portal, com os números da sua loja.</b></p>
+  </div>
+</section>
+
+<section class="band band-light" id="entrega">
+  <div class="wrap reveal">
+    <p class="eyebrow">O que aparece na sua tela</p>
+    <h2 class="h2-section">O mês da sua loja explicado, com 3 ações em ordem de dinheiro em jogo.</h2>
+    <p class="mt-md rx-lidos">Ele lê vendas, etapas do pedido, cardápio, cancelamentos, avaliações, anúncios, promoções e taxas. Cada número vem com o que ele significa e com o que fazer.</p>
+    <div class="rx-galeria rx-galeria-3">
+      <figure class="rx-print"><div class="rx-tela"><img src="/assets/raio-x-delivery/exemplo-topo.jpg" alt="Resumo do mês em um relatório de exemplo" width="840" height="3783" loading="lazy"></div><figcaption><b>1. O resumo do mês</b>Pedidos, vendas, ticket e os dias da semana.</figcaption></figure>
+      <figure class="rx-print"><div class="rx-tela"><img src="/assets/raio-x-delivery/exemplo-funil.jpg" alt="Etapas do pedido em um relatório de exemplo, com a etapa de maior perda destacada" width="900" height="890" loading="lazy"></div><figcaption><b>2. Onde o cliente desiste</b>A etapa de maior perda aparece destacada.</figcaption></figure>
+      <figure class="rx-print"><div class="rx-tela"><img src="/assets/raio-x-delivery/exemplo-acoes.jpg" alt="As 3 ações da semana de um relatório de exemplo" width="840" height="2891" loading="lazy"></div><figcaption><b>3. As 3 ações da semana</b>O que fazer, em qual tela e qual número acompanhar.</figcaption></figure>
     </div>
     <p class="microcopy">Exemplos com loja e números fictícios. O seu relatório sai com os números do seu portal.</p>
   </div>
 </section>
 
-<section class="band band-light" id="como">
+<section class="band" id="como">
   <div class="wrap container-narrow reveal">
-    <p class="eyebrow"><span class="n">03</span>Passo a passo</p>
-    <h2 class="h2-section">Como funciona</h2>
+    <p class="eyebrow">Como funciona</p>
+    <h2 class="h2-section">Você pede, ele lê, você decide.</h2>
     <ol class="rx-passos">
-      <li><b>Você abre o portal e entra na sua conta.</b><p>No computador, deixe o Portal do Parceiro aberto no Chrome. Com o Mini Expert instalado no Claude, peça: "Analise o último mês fechado da minha loja".</p></li>
-      <li><b>Ele percorre as telas e faz a leitura.</b><p>Nos anúncios, confere quanto você investiu, quantos pedidos vieram, o retorno em vendas e o custo por pedido.</p><p>Nas promoções, compara o retorno por real de desconto bancado pela loja, tanto da promoção sozinha quanto combinada com outras.</p><p>Ele organiza os números, explica o que significam e recomenda onde agir. Inclusive se os dados indicam manter, ajustar ou pausar um anúncio ou uma promoção.</p></li>
-      <li><b>Você decide o que mudar.</b><p>O Mini Expert entrega as prioridades. Você escolhe e executa. Ele não altera preço, cardápio, anúncio ou promoção.</p></li>
-      <li><b>No mês seguinte, você roda de novo.</b><p>Confira o indicador de cada ação e veja como ele mudou. Você aprende a ler o seu iFood usando os números da sua própria loja.</p></li>
+      <li><b>Abra o Portal do Parceiro no Chrome.</b><p>No computador, entre na sua conta. Com o Mini Expert instalado no Claude, peça: "Analise o último mês fechado da minha loja".</p></li>
+      <li><b>Ele percorre as telas e faz a leitura.</b><p>Nos anúncios, confere quanto você investiu, quantos pedidos vieram, o retorno em vendas e o custo por pedido. Nas promoções, compara o retorno por real de desconto bancado pela loja. Se os dados indicam manter, ajustar ou pausar, ele diz e explica o motivo.</p></li>
+      <li><b>Você decide e acompanha.</b><p>Ele não altera preço, cardápio, anúncio nem promoção. Você escolhe o que mudar e, no mês seguinte, roda de novo para ver se o número mexeu.</p></li>
     </ol>
+    <div class="hero-actions"><button class="btn rx-btn-grande" type="button" data-open="modal-raio-x">Quero o meu Mini Expert por R$ 47</button></div>
+    <p class="microcopy">Pagamento único · 7 dias de garantia</p>
   </div>
 </section>
 
-<section class="band" id="faq">
+<section class="band band-light" id="quem">
+  <div class="wrap container-narrow reveal rx-quem">
+    <img src="/assets/vinicius.jpeg" alt="Vinícius Zanetti" width="120" height="120" loading="lazy">
+    <div>
+      <p class="eyebrow">Quem colocou o roteiro aí dentro</p>
+      <h2 class="h2-section">Eu sou Vinícius Zanetti.</h2>
+      <p class="mt-md">Sou fundador da Zatti Consultoria. São 12 negócios com gestão implementada e mais de 20 restaurantes com acompanhamento estratégico. Nos que vendem pelo iFood, eu leio o portal sempre na mesma ordem: onde o cliente desiste, quanto custou cada pedido que veio de anúncio, o que cada real de promoção devolveu e quanto da venda ficou com a loja.</p>
+      <p>Essa leitura não precisava depender de mim. Então eu coloquei o roteiro num analista que roda no seu Claude, para você fazer a mesma leitura na sua loja, todo mês, sem esperar ninguém.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="para-quem">
+  <div class="wrap reveal">
+    <p class="eyebrow">Antes de comprar</p>
+    <h2 class="h2-section measure-loose">Para quem é, e para quem não é.</h2>
+    <div class="rx-duas">
+      <div class="rx-caixa rx-sim">
+        <h3>É para você se</h3>
+        <ul>
+          <li>Tem loja no iFood e acesso ao Portal do Parceiro.</li>
+          <li>Tem um computador com Google Chrome.</li>
+          <li>Topa assinar o Claude Pro, que custa US$ 20 por mês, pagos à parte para a Anthropic.</li>
+          <li>Quer entender os números e decidir, mês a mês, o que mudar.</li>
+        </ul>
+      </div>
+      <div class="rx-caixa rx-nao">
+        <h3>Não é para você se</h3>
+        <ul>
+          <li>Quer usar só pelo celular. O Mini Expert não funciona no celular.</li>
+          <li>Quer que alguém mexa na loja por você. Ele lê e recomenda, quem muda é você.</li>
+          <li>Vende só no 99Food. A leitura do 99Food ainda não foi conferida em todas as telas.</li>
+          <li>Espera resultado sem executar. O relatório mostra o caminho, a mudança depende das suas decisões.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-light" id="oferta">
+  <div class="wrap reveal">
+    <div class="rx-oferta">
+      <p class="eyebrow"><span data-lancamento hidden>Oferta de lançamento</span><span data-pos-lancamento>A oferta</span></p>
+      <h2 class="h2-section">Tudo o que você leva</h2>
+      <ul class="rx-pilha">
+        <li><div><b>Mini Expert iFood para instalar no seu Claude</b><span>O meu roteiro de análise do delivery. Você instala uma vez e usa todo mês.</span></div><em>Incluso</em></li>
+        <li><div><b>Relatório do mês da sua loja</b><span>Vendas, etapas do pedido, cardápio, cancelamentos, avaliações, anúncios, promoções e taxas, explicados.</span></div><em>Todo mês</em></li>
+        <li><div><b>3 ações da semana</b><span>Em ordem de dinheiro em jogo, com a tela onde agir e o número para acompanhar.</span></div><em>Incluso</em></li>
+        <li><div><b>Guia de instalação passo a passo e suporte pelo WhatsApp</b><span>Travou em algum passo, você chama e recebe ajuda.</span></div><em>Incluso</em></li>
+        <li class="rx-bonus"><div><b>Bônus: grupo dos compradores no WhatsApp</b><span>Eu tiro as suas dúvidas, toda semana chega uma missão nova para a sua loja e o material novo sai primeiro lá.</span></div><em>Grátis</em></li>
+        <li class="rx-opcional"><div><b>Opcional no pagamento: atualizações por 12 meses</b><span>Quando o iFood mudar uma tela que o Mini Expert lê, a versão nova chega no seu WhatsApp. Sem essa opção, o Mini Expert continua seu, na versão que você comprou.</span></div><em>+ R$ 4,90</em></li>
+      </ul>
+      <div class="rx-caixa-preco">
+        <p class="rx-de-por" data-lancamento hidden>De <s class="rx-riscado"><span data-preco-depois>R$ 97</span></s> por</p>
+        <div class="rx-preco-grande">R$ 47</div>
+        <p class="rx-preco-sub">Pagamento único pelo Mini Expert</p>
+        <div data-lancamento hidden>
+          <p class="rx-acaba">O preço de lançamento termina em <span data-prazo-texto>20/12, às 23h59</span>. Depois, passa a <span data-preco-depois>R$ 97</span>.</p>
+          <div class="rx-contador" data-contador aria-label="Tempo que falta para acabar o preço de lançamento">
+            <span><b data-d>0</b>dias</span><span><b data-h>00</b>horas</span><span><b data-m>00</b>min</span><span><b data-s>00</b>seg</span>
+          </div>
+        </div>
+        <button class="btn btn-block rx-btn-grande" type="button" data-open="modal-raio-x">Quero o meu Mini Expert por R$ 47</button>
+        <p class="microcopy">7 dias para pedir o dinheiro de volta. Pagamento seguro pelo Mercado Pago. O arquivo e o guia chegam no seu WhatsApp depois da aprovação.</p>
+        <p class="rx-oferta-req">Para usar, você precisa de computador com Google Chrome, acesso ao Portal do Parceiro do iFood e Claude Pro. A assinatura do Claude custa US$ 20 por mês, pagos à parte para a Anthropic. Não funciona no celular.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="garantia">
+  <div class="wrap container-narrow reveal rx-garantia">
+    <div class="rx-selo" aria-hidden="true"><b>7</b><span>dias</span></div>
+    <div>
+      <h2 class="h2-section">Instale, rode na sua loja e decida com o relatório na mão.</h2>
+      <p class="mt-md">Você tem 7 dias depois da compra para pedir o dinheiro de volta. É só me chamar no WhatsApp. Se travar na instalação antes disso, o suporte e o grupo dos compradores estão lá para te ajudar a chegar no primeiro relatório.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-light" id="faq">
   <div class="wrap">
-    <p class="eyebrow"><span class="n">04</span>Dúvidas</p>
+    <p class="eyebrow">Dúvidas</p>
     <h2 class="h2-section reveal">Perguntas frequentes</h2>
     <div class="faq">
       <details><summary>Preciso saber analisar os números?</summary><p>Não. Ele mostra o número, explica o que significa e recomenda o que fazer. Você aprende durante a leitura, com os dados da sua loja.</p></details>
@@ -134,20 +214,39 @@
   </div>
 </section>
 
-<section class="band band-light" id="fecho">
-  <div class="wrap container-narrow reveal">
-    <h2 class="h2-section">Abra o portal sabendo o que fazer com os números.</h2>
-    <p class="mt-md">Você pede a análise, recebe as prioridades e decide o próximo passo. No mês seguinte, repete.</p>
-    <p><b>Vale R$ 97. No lançamento, sai por R$ 47.</b></p>
-    <p>Pagamento único pelo Mini Expert. Claude Pro pago à parte.</p>
-    <div class="hero-actions"><button class="btn" type="button" data-open="modal-raio-x">Quero o Mini Expert por R$ 47</button></div>
+<section class="band" id="fecho">
+  <div class="wrap container-narrow reveal rx-fecho">
+    <h2 class="h2-section">Da próxima vez que você abrir o portal, abra sabendo o que olhar.</h2>
+    <p class="mt-md">Você pede a análise, recebe as 3 prioridades e decide o próximo passo. No mês seguinte, roda de novo e vê se o número mexeu.</p>
+    <div class="rx-preco-hero">
+      <s class="rx-riscado" data-lancamento hidden><span data-preco-depois>R$ 97</span></s>
+      <span class="rx-preco-grande">R$ 47</span>
+      <span class="rx-preco-nota">pagamento único</span>
+    </div>
+    <div data-lancamento hidden>
+      <div class="rx-contador" data-contador aria-label="Tempo que falta para acabar o preço de lançamento">
+        <span><b data-d>0</b>dias</span><span><b data-h>00</b>horas</span><span><b data-m>00</b>min</span><span><b data-s>00</b>seg</span>
+      </div>
+    </div>
+    <div class="hero-actions"><button class="btn rx-btn-grande" type="button" data-open="modal-raio-x">Quero o meu Mini Expert por R$ 47</button></div>
+    <p class="microcopy">7 dias de garantia · Claude Pro pago à parte · Não funciona no celular</p>
   </div>
 </section>
+
+<div class="rx-barra" aria-hidden="false">
+  <div class="rx-barra-preco">
+    <s class="rx-riscado" data-lancamento hidden><span data-preco-depois>R$ 97</span></s>
+    <b>R$ 47</b>
+    <span class="rx-contador-mini" data-lancamento hidden><span data-contador>termina em <span data-d>0</span>d <span data-h>00</span>:<span data-m>00</span>:<span data-s>00</span></span></span>
+  </div>
+  <button class="btn" type="button" data-open="modal-raio-x">Quero o meu</button>
+</div>
 
 <dialog class="lead-modal" id="modal-raio-x" aria-labelledby="modal-rx-titulo">
   <button class="modal-close" type="button" aria-label="Fechar">×</button>
   <p class="eyebrow">Falta pouco</p>
   <h3 id="modal-rx-titulo">Preencha para ir ao pagamento</h3>
+  <p class="rx-modal-lembrete">Lembrete: para usar, você precisa de computador com Chrome e Claude Pro (US$ 20 por mês, pagos à parte). Não funciona no celular.</p>
   <form class="checkout-form" data-produto="raio-x-delivery" data-valor="47.00" data-valor-bump="4.90" data-redirect="https://wa.me/5511963898411?text=Quero%20o%20Raio-X%20do%20Delivery">
     <input type="hidden" name="produto" value="Raio-X do Delivery">
     <div class="field"><label for="rx-nome">Nome</label><input id="rx-nome" type="text" name="nome" autocomplete="name" required></div>
@@ -166,8 +265,8 @@
   <div class="wrap">
     <div class="rodape-top">
       <div><img class="rodape-logo" src="/assets/marca/assinatura-zatti.svg" alt="Zatti" width="150" height="52" loading="lazy"><p class="rodape-cat">Gestão Implementada<br>para Restaurantes</p></div>
-      <div><h4>Caminhos</h4><ul><li><a href="/livro/">Livro</a></li><li><a href="/zatti-hub/">Zatti Hub</a></li><li><a href="/consultoria/">Consultoria</a></li><li><a href="/diagnostico/">Diagnóstico gratuito</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://www.instagram.com/viniciusczanetti/" target="_blank" rel="noopener">@viniciusczanetti</a></li><li><a href="https://wa.me/5511963898411" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="/privacidade/">Privacidade</a></li></ul></div>
+      <div><h4>Aviso</h4><p class="rx-aviso">Mini Expert iFood é um produto independente da Zatti, sem vínculo ou parceria com o iFood.</p></div>
     </div>
     <div class="rodape-base"><span>Método M.E.G.A. · Mapeia. Estrutura. Garante. Acompanha.</span><span>Food service, nada mais.</span></div>
   </div>

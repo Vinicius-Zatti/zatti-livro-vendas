@@ -29,3 +29,108 @@
 /* Copy final do Mini Expert (26/11/2026): passos com parágrafos e requisitos dentro da oferta. */
 .rx-passos li p{margin:8px 0 0;}
 .rx-oferta-req{font-size:14.5px;line-height:1.55;color:var(--ink-soft,#4a5560);margin:14px 0 18px;overflow-wrap:anywhere;}
+/* Página de vendas v2 (28/11/2026): preço em destaque, cronômetro até data fixa, dor, prova, oferta empilhada. */
+.pagina-raio-x [hidden]{display:none !important;}
+.rx-preco-grande,.rx-riscado,.rx-num,.rx-selo b,.rx-barra-preco b{font-variant-numeric:lining-nums tabular-nums;}
+.rx-faixa{background:var(--amber);color:var(--navy);font-size:14px;font-weight:500;}
+.rx-faixa .wrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;padding-top:9px;padding-bottom:9px;text-align:center;}
+.rx-faixa b{font-weight:700;}
+.rx-contador-mini{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;}
+.rx-faixa .rx-contador-mini{background:var(--navy);color:var(--amber-light);padding:3px 10px;border-radius:var(--radius-pill);}
+.rx-preco-hero{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:26px;}
+.rx-riscado{position:relative;display:inline-block;font-family:var(--serif);font-size:34px;line-height:1;color:var(--cream-dim);text-decoration:none;font-weight:600;}
+.rx-riscado::after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:3px;background:#D9553B;transform:rotate(-12deg);border-radius:2px;}
+.rx-preco-grande{font-family:var(--serif);font-weight:700;font-size:68px;line-height:.95;color:var(--amber-light);}
+.rx-preco-nota{display:flex;flex-direction:column;font-size:14px;color:var(--cream-dim);line-height:1.4;}
+.rx-preco-nota > span:first-child{color:var(--amber-light);font-weight:700;}
+.rx-btn-grande{font-size:17px;padding:19px 30px;box-shadow:0 16px 34px -16px #C9882Acc;}
+.pagina-raio-x .hero .microcopy{margin-top:12px;}
+.rx-dores{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;}
+.rx-dores li{position:relative;padding:16px 18px 16px 52px;background:#fff;border:1px solid #0D1F2D1f;border-radius:14px;line-height:1.5;color:var(--ink);}
+.rx-dores li::before{content:"";position:absolute;left:18px;top:19px;width:18px;height:18px;border-radius:50%;border:2px solid #D9553B;box-sizing:border-box;background:radial-gradient(#D9553B 0 3px,transparent 4px);}
+.rx-virada{margin-top:26px;font-size:18px;border-left:4px solid var(--amber);padding:6px 0 6px 18px;}
+.rx-numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px;}
+@media(min-width:760px){.rx-numeros{grid-template-columns:repeat(4,1fr);}}
+.rx-numeros > div{background:var(--navy-2);border:1px solid var(--hairline-dark);border-radius:14px;padding:18px 12px;text-align:center;}
+.rx-numeros .rx-num-destaque{border-color:#D9553B;background:#D9553B26;}
+.rx-num{display:block;font-family:var(--serif);font-weight:700;font-size:44px;line-height:1;color:var(--cream);}
+.rx-num-destaque .rx-num{color:#F28B73;}
+.rx-num-lbl{display:block;font-size:13px;color:var(--cream-dim);margin-top:8px;line-height:1.35;}
+.rx-lidos{max-width:60ch;}
+.rx-galeria-3{margin-top:32px;}
+@media(min-width:760px){.rx-galeria-3{grid-template-columns:repeat(3,1fr);}}
+.pagina-raio-x .band-light .rx-print figcaption{color:var(--ink-soft);font-size:14px;line-height:1.45;}
+.rx-print figcaption b{display:block;color:var(--navy);font-size:16px;margin-bottom:2px;}
+.rx-galeria-3 .rx-tela{max-height:420px;}
+.pagina-raio-x .band:not(.band-light) .rx-passos li{background:var(--navy-2);border-color:var(--hairline-dark);color:var(--cream-dim);}
+.pagina-raio-x .band:not(.band-light) .rx-passos li b{color:var(--cream);}
+.pagina-raio-x .band:not(.band-light) .rx-passos li::before{background:var(--amber);color:var(--navy);}
+.rx-quem{display:grid;grid-template-columns:1fr;gap:22px;align-items:start;}
+@media(min-width:640px){.rx-quem{grid-template-columns:120px 1fr;gap:32px;}}
+.rx-quem img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--amber);}
+.rx-duas{display:grid;grid-template-columns:1fr;gap:16px;margin-top:32px;}
+@media(min-width:760px){.rx-duas{grid-template-columns:1fr 1fr;}}
+.rx-caixa{border-radius:14px;padding:22px 22px 10px;border:1px solid var(--hairline-dark);background:var(--navy-2);}
+.rx-caixa h3{font-size:22px;margin:0 0 10px;}
+.rx-caixa ul{list-style:none;margin:0;padding:0;}
+.rx-caixa li{position:relative;padding:10px 0 10px 30px;border-top:1px solid var(--hairline-dark);color:var(--cream-dim);line-height:1.45;font-size:15.5px;}
+.rx-caixa li::before{position:absolute;left:2px;top:9px;font-weight:700;}
+.rx-sim{border-color:#C9882A88;}
+.rx-sim li::before{content:"\2713";color:var(--amber-light);}
+.rx-nao li::before{content:"\2715";color:#F28B73;}
+.rx-oferta{max-width:760px;margin:0 auto;background:#fff;border:2px solid var(--amber);border-radius:18px;padding:34px 30px;box-shadow:0 30px 60px -30px #0D1F2D88;}
+.rx-oferta > .eyebrow,.rx-oferta > .h2-section{text-align:center;}
+.rx-pilha{list-style:none;margin:22px 0 0;padding:0;}
+.rx-pilha li{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 0;border-top:1px solid var(--hairline);}
+.rx-pilha li b{display:block;color:var(--navy);font-size:16px;}
+.rx-pilha li span{display:block;font-size:14.5px;color:var(--ink-soft);line-height:1.45;margin-top:3px;}
+.rx-pilha em{flex:none;font-style:normal;font-weight:700;font-size:13px;color:var(--navy);background:var(--amber-soft);border:1px solid #C9882A55;padding:4px 10px;border-radius:var(--radius-pill);white-space:nowrap;}
+.rx-pilha .rx-bonus{background:#C9882A12;margin:0 -14px;padding:14px;border-radius:10px;border-top-color:transparent;}
+.rx-pilha .rx-bonus em{background:var(--amber);border-color:var(--amber);}
+.rx-pilha .rx-opcional em{background:transparent;border-style:dashed;}
+.rx-caixa-preco{margin-top:22px;padding:26px 6px 6px;border-top:2px dashed #C9882A66;text-align:center;}
+.rx-de-por{font-size:20px;color:var(--ink-soft);margin:0 auto 4px;display:flex;justify-content:center;align-items:center;gap:12px;}
+.rx-caixa-preco .rx-riscado{color:#6b7480;font-size:36px;}
+.rx-caixa-preco .rx-preco-grande{font-size:84px;color:var(--navy);}
+.rx-preco-sub{font-weight:700;color:var(--amber-dark) !important;margin:8px auto 0;}
+.rx-acaba{margin:16px auto 10px;font-weight:600;}
+.rx-contador{display:flex;justify-content:center;gap:8px;margin:12px 0 20px;font-variant-numeric:tabular-nums;}
+.rx-contador > span{display:flex;flex-direction:column;align-items:center;min-width:64px;padding:10px 6px;border-radius:10px;background:var(--navy);color:var(--cream-dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase;}
+.rx-contador b{font-family:var(--sans);font-size:28px;line-height:1.1;color:var(--amber-light);letter-spacing:0;}
+.band:not(.band-light) .rx-contador > span{background:var(--navy-2);border:1px solid #C9882A55;}
+.rx-caixa-preco .btn{margin-top:6px;}
+.rx-caixa-preco .microcopy{color:var(--ink-soft) !important;}
+.rx-garantia{display:grid;grid-template-columns:1fr;gap:22px;align-items:center;}
+@media(min-width:640px){.rx-garantia{grid-template-columns:130px 1fr;gap:32px;}}
+.rx-selo{width:124px;height:124px;border-radius:50%;border:3px solid var(--amber);outline:2px dashed #C9882A88;outline-offset:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--amber-light);}
+.rx-selo b{font-family:var(--serif);font-size:56px;line-height:.9;}
+.rx-selo span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;}
+.rx-fecho{text-align:center;}
+.rx-fecho p{margin-left:auto;margin-right:auto;}
+.rx-fecho .rx-preco-hero{justify-content:center;}
+.rx-fecho .hero-actions{display:flex;justify-content:center;}
+.rx-barra{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:var(--cream);border-top:2px solid var(--amber);box-shadow:0 -14px 30px -18px #0D1F2D99;transform:translateY(110%);transition:transform .25s ease;}
+.rx-barra.is-on{transform:none;}
+.rx-barra-preco{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;color:var(--navy);min-width:0;}
+.rx-barra-preco b{font-family:var(--serif);font-size:30px;line-height:1;}
+.rx-barra .rx-riscado{font-size:20px;color:#6b7480;}
+.rx-barra .rx-contador-mini{font-size:12.5px;color:var(--ink-soft);font-weight:600;width:100%;}
+.rx-barra .btn{padding:13px 22px;flex:none;}
+@media(min-width:760px){.rx-barra{justify-content:center;gap:28px;}.rx-barra .rx-contador-mini{width:auto;}}
+body.rx-barra-on .wpp-float{bottom:86px;}
+body.pagina-raio-x footer.rodape{padding-bottom:110px;}
+.rx-modal-lembrete{font-size:13.5px;line-height:1.45;color:var(--ink-soft);background:#C9882A14;border-left:3px solid var(--amber);padding:10px 12px;border-radius:0 8px 8px 0;margin:8px 0 0;}
+.rx-aviso{font-size:14px;color:var(--cream-dim);margin:0;}
+@media(max-width:520px){
+  .rx-preco-grande{font-size:56px;}
+  .rx-caixa-preco .rx-preco-grande{font-size:68px;}
+  .rx-oferta{padding:26px 16px;}
+  .rx-pilha li{flex-direction:column;gap:8px;}
+  .rx-pilha .rx-bonus{margin:0 -8px;padding:14px 8px;}
+  .rx-contador > span{min-width:56px;}
+  .rx-contador b{font-size:24px;}
+  .rx-btn-grande{width:100%;justify-content:center;padding:18px 16px;}
+  .rx-faixa{font-size:13px;}
+  .rx-caixa-preco .rx-btn-grande{font-size:15.5px;padding:17px 12px;}
+  .rx-selo{margin-left:8px;}
+}
