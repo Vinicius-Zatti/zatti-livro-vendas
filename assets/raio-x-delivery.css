@@ -141,3 +141,6 @@ body.pagina-raio-x footer.rodape{padding-bottom:110px;}
 .pagina-raio-x .rx-exemplo-acao p{margin:0;color:var(--ink);}
 .pagina-raio-x .rx-exemplo-acao .rx-exemplo-rotulo{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-dark);font-weight:700;margin-bottom:8px;}
 .pagina-raio-x .rx-exemplo-acao span{display:block;margin-top:10px;font-size:14.5px;color:var(--ink-soft);}
+.rx-depois{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;}
+.rx-depois small{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--cream-dim);}
+.rx-fecho .rx-depois{align-items:center;}
