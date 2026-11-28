@@ -7,7 +7,7 @@
 // DECIDIDO POR VINÍCIUS (28/11/2026): fim do lançamento em 20/12/2026, às 23h59.
 var PRAZO = "2026-12-20T23:59:00-03:00";
 // DECIDIDO POR VINÍCIUS (28/11/2026): R$ 97 a partir de 21/12/2026. O preço muda de fato no Mercado Pago e no Vini nesse dia.
-// Só pode ir ao ar se o preço mudar de fato no Mercado Pago e no Vini quando o prazo passar.
+// No dia 21/12 o Vini troca juntos: data-valor do formulário, checkout do Vini, link fixo do Mercado Pago e todos os textos "R$ 47" da página (botões, h2 da oferta, barra, preços e FAQ).
 var PRECO_DEPOIS = "R$ 97";
 
 (function (raiz, fabrica) {

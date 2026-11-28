@@ -136,7 +136,7 @@ body.pagina-raio-x footer.rodape{padding-bottom:110px;}
 }
 .rx-hero-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px;max-width:52ch;}
 .rx-hero-lista li{position:relative;padding-left:28px;color:var(--cream);font-size:17px;line-height:1.45;}
-.rx-hero-lista li::before{content:"¹3";position:absolute;left:2px;top:0;color:var(--amber-light);font-weight:700;}
+.rx-hero-lista li::before{content:"\2713";position:absolute;left:2px;top:0;color:var(--amber-light);font-weight:700;}
 .pagina-raio-x .rx-exemplo-acao{margin:28px auto 0;max-width:640px;background:#fff;border:1px solid #0D1F2D1f;border-left:4px solid var(--amber);border-radius:0 14px 14px 0;padding:18px 20px;}
 .pagina-raio-x .rx-exemplo-acao p{margin:0;color:var(--ink);}
 .pagina-raio-x .rx-exemplo-acao .rx-exemplo-rotulo{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber-dark);font-weight:700;margin-bottom:8px;}
@@ -144,3 +144,14 @@ body.pagina-raio-x footer.rodape{padding-bottom:110px;}
 .rx-depois{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;}
 .rx-depois small{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--cream-dim);}
 .rx-fecho .rx-depois{align-items:center;}
+.rx-riscado{white-space:nowrap;}
+.rx-de-por{flex-wrap:wrap;}
+.pagina-raio-x .rx-caixa-preco .rx-hoje{margin:14px auto 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--amber-dark);}
+@media(max-width:520px){.rx-de-por{font-size:16px;gap:8px;}.rx-caixa-preco .rx-riscado{font-size:28px;}}
+.pagina-raio-x .rx-prova-topo{margin:18px 0 0;padding:12px 14px;border:1px solid #C9882A55;border-radius:12px;background:#C9882A14;font-size:14.5px;line-height:1.5;color:var(--cream);max-width:52ch;}
+.pagina-raio-x .rx-prova-topo a{color:var(--amber-light);font-weight:700;}
+.pagina-raio-x .rx-exemplo-acao .rx-exemplo-passo{margin-top:10px;}
+.rx-cta-centro{margin-top:32px;text-align:center;}
+.pagina-raio-x .rx-cta-centro p{margin:0 auto 14px;color:var(--cream);}
+.pagina-raio-x .rx-oferta .rx-assinatura{text-align:center;font-size:14.5px;color:var(--ink-soft);margin:8px auto 0;}
+.pagina-raio-x .rx-fecho .rx-ps{margin:28px auto 0;max-width:56ch;font-size:15.5px;color:var(--cream-dim);text-align:left;border-top:1px solid var(--hairline-dark);padding-top:18px;}
