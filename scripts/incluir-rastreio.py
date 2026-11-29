@@ -23,7 +23,7 @@ SEM_FECHAMENTO = {"area", "base", "br", "col", "embed", "hr", "img", "input", "l
 def paginas():
     for p in sorted(RAIZ.rglob("*.html")):
         partes = p.relative_to(RAIZ).parts
-        if partes[0].startswith(".") or "node_modules" in partes:
+        if partes[0].startswith(".") or "node_modules" in partes or partes[0] == "conectar":  # code do login na URL: sem Pixel (29/11)
             continue
         yield p
 
