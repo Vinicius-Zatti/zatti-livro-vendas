@@ -3,7 +3,7 @@
 // (GET /site/oferta?o=<token>), contado pelo relógio do servidor; o botão leva ao Mercado Pago, que também vence no mesmo horário.
 // Vencida, token desconhecido ou Vini fora: a página mostra que terminou e leva à página normal. Nunca reinicia o cronômetro.
 
-// VSL do Mini Expert: quando o vídeo existir, coloque aqui a URL de incorporação (ex.: https://www.youtube.com/embed/ID).
+// VSL do Expert iFood: quando o vídeo existir, coloque aqui a URL de incorporação (ex.: https://www.youtube.com/embed/ID).
 var VSL_URL = "";
 var VINI_OFERTA_URL = "https://vini-production-33a6.up.railway.app/site/oferta";
 
@@ -59,7 +59,7 @@ var VINI_OFERTA_URL = "https://vini-production-33a6.up.railway.app/site/oferta";
         if (VSL_URL) {
           var caixa = doc.querySelector("[data-vsl]");
           var f = doc.createElement("iframe");
-          f.src = VSL_URL; f.title = "Mini Expert iFood"; f.allow = "autoplay; fullscreen"; f.setAttribute("allowfullscreen", "");
+          f.src = VSL_URL; f.title = "Expert iFood"; f.allow = "autoplay; fullscreen"; f.setAttribute("allowfullscreen", "");
           caixa.appendChild(f); caixa.hidden = false;
         }
         mostrar(doc, "valendo");
