@@ -24,7 +24,7 @@
   // Páginas de obrigado (back_url do checkout do Vini) com o produto e o preço de tabela.
   // Mudou o preço no Vini, mude aqui também.
   var COMPRAS = {
-    "/raio-x-delivery/obrigado/": { id: "raio-x-delivery", nome: "Expert iFood", valor: 47.00 },
+    "/raio-x-delivery/obrigado/": { id: "raio-x-delivery", nome: "Expert iFood", valor: Date.now() > Date.parse("2026-12-20T23:59:59-03:00") ? 97.00 : 47.00 }, // preço do lançamento até 20/12 23h59
     "/zatti-hub/obrigado/": { id: "zatti-hub", nome: "Zatti Hub - plano anual", valor: 718.80 },
     "/zatti-hub/renovar/obrigado/": { id: "zatti-hub-renovacao", nome: "Zatti Hub - renovação anual", valor: 718.80 },
     "/livro/obrigado/": { id: "livro", nome: "Livro Restaurante no Controle", valor: 37.00 },

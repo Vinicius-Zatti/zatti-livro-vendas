@@ -78,3 +78,26 @@ test("página: tudo que fala em prazo nasce escondido e o formulário de checkou
   assert.match(html, /src="\/assets\/zatti-hub.js\?v=20261129"/);
   assert.match(html, /src="\/assets\/rastreio.js"/);
 });
+
+test("21/12 em diante: todo preço marcado vira R$ 97 e o formulário manda 97 ao Pixel; antes, nada muda (Vinícius, 28/11)", () => {
+  const precos = [el(), el()];
+  precos.forEach((e) => { e.textContent = "R$ 47"; });
+  const attrs = { "data-valor": "47.00", "data-valor-depois": "97.00" };
+  const form = { getAttribute: (k) => attrs[k], setAttribute: (k, v) => { attrs[k] = v; } };
+  const d = documento();
+  const base = d.querySelectorAll;
+  d.querySelectorAll = (sel) => (sel === "[data-preco-atual]" ? precos : sel === "form[data-valor-depois]" ? [form] : base(sel));
+  O.aplicar(d, FIM - 1000, PRAZO, "R$ 97");
+  assert.equal(precos[0].textContent, "R$ 47");
+  assert.equal(attrs["data-valor"], "47.00");
+  O.aplicar(d, FIM + 60000, PRAZO, "R$ 97");
+  precos.forEach((e) => assert.equal(e.textContent, "R$ 97"));
+  assert.equal(attrs["data-valor"], "97.00");
+});
+
+test("a página marca todo R$ 47 visível para virar sozinho", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "raio-x-delivery", "index.html"), "utf8");
+  const corpo = html.replace(/<head>[\s\S]*?<\/head>/, "").replace(/<div class="rx-faixa" data-lancamento hidden>[\s\S]*?<\/div>\s*<\/div>/, "");
+  const soltos = corpo.split(/\n/).filter((l) => /R\$(&nbsp;| )47/.test(l) && !/data-preco-atual[^>]*>R\$(&nbsp;| )47/.test(l) && !/data-lancamento/.test(l) && !/data-valor/.test(l));
+  assert.deepEqual(soltos, []);
+});
