@@ -24,14 +24,14 @@
   // Páginas de obrigado (back_url do checkout do Vini) com o produto e o preço de tabela.
   // Mudou o preço no Vini, mude aqui também.
   var COMPRAS = {
-    "/raio-x-delivery/obrigado/": { id: "raio-x-delivery", nome: "Mini Expert iFood", valor: 47.00 },
+    "/raio-x-delivery/obrigado/": { id: "raio-x-delivery", nome: "Expert iFood", valor: 47.00 },
     "/zatti-hub/obrigado/": { id: "zatti-hub", nome: "Zatti Hub - plano anual", valor: 718.80 },
     "/zatti-hub/renovar/obrigado/": { id: "zatti-hub-renovacao", nome: "Zatti Hub - renovação anual", valor: 718.80 },
     "/livro/obrigado/": { id: "livro", nome: "Livro Restaurante no Controle", valor: 37.00 },
   };
   // Páginas de produto que disparam ViewContent (caminho normalizado com barra no fim).
   var PRODUTOS = {
-    "/raio-x-delivery/": "Mini Expert iFood",
+    "/raio-x-delivery/": "Expert iFood",
     "/zatti-hub/": "Zatti Hub",
     "/livro/": "Livro Restaurante no Controle",
   };

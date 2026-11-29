@@ -1,4 +1,4 @@
-// Condição de lançamento da página do Mini Expert iFood (página de vendas v2, 28/11/2026).
+// Condição de lançamento da página do Expert iFood (página de vendas v2, 28/11/2026).
 // O cronômetro conta até uma data fixa, igual para todo visitante. Nunca reinicia por visita.
 // Antes do prazo: mostra o que tem [data-lancamento] (preço riscado, cronômetro, "termina em").
 // Depois do prazo, ou com data inválida: esconde tudo isso e a página só mostra o preço atual.

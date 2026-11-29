@@ -116,7 +116,7 @@ test("Purchase no obrigado: eventID compra-<payment_id>, 47 BRL, uma vez por pay
   R.criar(w).iniciar();
   const compras = eventos(w, "Purchase");
   assert.equal(compras.length, 1);
-  assert.deepEqual(compras[0][2], { value: 47, currency: "BRL", content_name: "Mini Expert iFood", content_ids: ["raio-x-delivery"], content_type: "product" });
+  assert.deepEqual(compras[0][2], { value: 47, currency: "BRL", content_name: "Expert iFood", content_ids: ["raio-x-delivery"], content_type: "product" });
   assert.deepEqual(compras[0][3], { eventID: "compra-123456" });
   const w2 = janela(OBRIGADO, LIGADO, st); // recarregou a página
   R.criar(w2).iniciar();

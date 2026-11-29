@@ -26,7 +26,7 @@
 .pagina-raio-x .band:not(.band-light) .feature p,.pagina-raio-x .offer-box .offer-list li,.pagina-raio-x .offer-box .microcopy{color:var(--ink-soft,#4a5560);}
 .pagina-raio-x .band-light .btn-outline{color:var(--navy);border-color:var(--navy);}
 .pagina-raio-x .band-light .btn-outline:hover{background:#0D1F2D12;}
-/* Copy final do Mini Expert (26/11/2026): passos com parágrafos e requisitos dentro da oferta. */
+/* Copy final do Expert iFood (26/11/2026): passos com parágrafos e requisitos dentro da oferta. */
 .rx-passos li p{margin:8px 0 0;}
 .rx-oferta-req{font-size:14.5px;line-height:1.55;color:var(--ink-soft,#4a5560);margin:14px 0 18px;overflow-wrap:anywhere;}
 /* Página de vendas v2 (28/11/2026): preço em destaque, cronômetro até data fixa, dor, prova, oferta empilhada. */

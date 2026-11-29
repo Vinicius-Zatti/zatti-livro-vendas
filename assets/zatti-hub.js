@@ -72,7 +72,7 @@ function enviarLeadVini(form, produtoPadrao, signal, rastreio) {
 }
 
 // Pede ao Vini o link do Checkout Pro. Devolve o init_point, ou null em até ~3 s.
-// atualizacoes: order bump do Mini Expert (27/11/2026), caixa "atualizacoes" marcada no formulário.
+// atualizacoes: order bump do Expert iFood (27/11/2026), caixa "atualizacoes" marcada no formulário.
 function criarCheckout(produto, leadId, rastreio, atualizacoes) {
   var controller = "AbortController" in window ? new AbortController() : null;
   var timer = setTimeout(function () { if (controller) controller.abort(); }, 3000);

@@ -22,7 +22,7 @@ test("materiais: noindex, rastreio uma vez no head e fora do sitemap", () => {
   }
 });
 
-test("materiais: CTA discreto para o Mini Expert com origem=material-<palavra>", () => {
+test("materiais: CTA discreto para o Expert iFood com origem=material-<palavra>", () => {
   for (const p of PALAVRAS) {
     const html = ler("materiais/" + p + "/index.html");
     const ctas = html.match(/href="\/raio-x-delivery\/\?origem=[^"]+"/g) || [];

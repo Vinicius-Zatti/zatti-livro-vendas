@@ -147,7 +147,7 @@ test("ativo: carrega o Pixel, PageView e ViewContent nas páginas de produto", (
   assert.deepEqual(fila[0], ["init", "999"]);
   assert.deepEqual(fila[1], ["track", "PageView"]);
   assert.equal(fila[2][1], "ViewContent");
-  assert.equal(fila[2][2].content_name, "Mini Expert iFood");
+  assert.equal(fila[2][2].content_name, "Expert iFood");
   assert.match(fila[2][3].eventID, /^vc-/);
   const w2 = janela("https://zatticonsultoria.com.br/blog/", { pixelId: "999", ativo: true }, comAceite());
   R.criar(w2).iniciar();
@@ -282,7 +282,7 @@ test("sem data-valor: InitiateCheckout sai sem value", async () => {
   assert.equal("currency" in ic[2], false);
 });
 
-// Order bump das atualizações do Mini Expert (27/11/2026).
+// Order bump das atualizações do Expert iFood (27/11/2026).
 test("bump marcado: checkout leva atualizacoes=true; desmarcado ou ausente, o corpo não muda", async () => {
   const com = montarPagina({ url: "https://zatticonsultoria.com.br/raio-x-delivery/", bump: true });
   await com.enviar();

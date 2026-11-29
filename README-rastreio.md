@@ -70,14 +70,14 @@ Ignorar o campo não quebra nada.
 | Evento | Quando | eventID |
 |---|---|---|
 | `PageView` | toda página, com o Pixel ligado | sem |
-| `ViewContent` | `/raio-x-delivery/` (Mini Expert iFood), `/zatti-hub/`, `/livro/` | `vc-<uuid>` |
+| `ViewContent` | `/raio-x-delivery/` (Expert iFood), `/zatti-hub/`, `/livro/` | `vc-<uuid>` |
 | `Lead` | envio de qualquer `.checkout-form` | `lead-<id>` |
 | `InitiateCheckout` | antes de ir ao pagamento; `value` e `currency: "BRL"` só se o form tiver `data-valor` | `ic-<id>` |
 | `Purchase` | página de obrigado com `status=approved` (ou `collection_status`) e `payment_id` (ou `collection_id`) | `compra-<payment_id>` |
 
 Todos só com o Pixel ligado e aceito no aviso.
 
-O valor do InitiateCheckout vem do atributo `data-valor` do formulário (hoje no Mini Expert:
+O valor do InitiateCheckout vem do atributo `data-valor` do formulário (hoje no Expert iFood:
 `47.00`). Mudou o preço na página, mude o atributo.
 
 `Purchase`: o checkout do Vini (`src/zatti/checkout-site.js`) usa `back_urls.success` e `pending` =
