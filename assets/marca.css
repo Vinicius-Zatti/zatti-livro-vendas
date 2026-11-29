@@ -122,3 +122,6 @@ footer.rodape{padding:64px 0 28px;background:linear-gradient(180deg,#0D1F2D,#0A1
 .fecho .assinatura .cargo{color:var(--amber-light);}
 .fecho .hero-actions{justify-content:flex-start;margin-top:28px;}
 @media(max-width:520px){.fecho-assina img{width:72px;height:72px;}}
+/* Título de seção em h2 com cara de eyebrow (páginas de nicho, 29/11): anula o h2 serifado e o creme do tema escuro. */
+body h2.eyebrow{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.14em;line-height:1.6;text-transform:uppercase;color:var(--amber);margin:0 0 18px;text-wrap:wrap;}
+body.dark-theme .band-light h2.eyebrow{color:var(--ink);} /* mesma cor do <p class="eyebrow"> que ele substituiu */
