@@ -167,7 +167,7 @@ test("novoId gera ids distintos com prefixo", () => {
 
 const CODIGO_HUB = fs.readFileSync(path.join(__dirname, "..", "assets", "zatti-hub.js"), "utf8");
 
-function montarPagina({ url, rastreio, checkoutOk = true, campos, atributos, bump }) {
+function montarPagina({ url, rastreio, checkoutOk = true, campos, atributos, bump, bump99 }) {
   const chamadas = [];
   const fbq = [];
   const ouvintes = {};
@@ -178,7 +178,7 @@ function montarPagina({ url, rastreio, checkoutOk = true, campos, atributos, bum
   const form = {
     _campos: Object.assign({ produto: "Raio-X do Delivery", nome: "Ana", whatsapp: "11999999999", email: "a@b.com" }, campos),
     getAttribute: (k) => (k in attrs ? attrs[k] : null),
-    querySelector: (sel) => (sel === "button[type=submit]" ? btn : sel === 'input[name="atualizacoes"]' && bump !== undefined ? { checked: bump } : null),
+    querySelector: (sel) => (sel === "button[type=submit]" ? btn : sel === 'input[name="atualizacoes"]' && bump !== undefined ? { checked: bump } : sel === 'input[name="expert99"]' && bump99 !== undefined ? { checked: bump99 } : null),
     addEventListener: (ev, fn) => { form["on" + ev] = fn; },
   };
   class FormDataFalso {
@@ -298,4 +298,22 @@ test("bump marcado com Pixel ligado: InitiateCheckout soma o valor do bump do da
   await p.enviar();
   const ic = JSON.parse(JSON.stringify(p.fbq.slice(r0).find((e) => e[1] === "InitiateCheckout")));
   assert.equal(ic[2].value, 51.9);
+});
+
+// Order bump do Expert 99 (Vinícius, 29/11/2026: "quer levar o Expert da 99 por mais 14,90").
+test("Expert 99 marcado: checkout leva expert99=true; desmarcado, o corpo não muda", async () => {
+  const com = montarPagina({ url: "https://zatticonsultoria.com.br/raio-x-delivery/", bump99: true });
+  await com.enviar();
+  assert.deepEqual(corpo(com, "/site/checkout"), { produto: "raio-x-delivery", lead_id: "L1", expert99: true });
+  const sem = montarPagina({ url: "https://zatticonsultoria.com.br/raio-x-delivery/", bump99: false });
+  await sem.enviar();
+  assert.deepEqual(corpo(sem, "/site/checkout"), { produto: "raio-x-delivery", lead_id: "L1" });
+});
+
+test("os dois bumps com Pixel ligado: InitiateCheckout soma 47 + 4,90 + 14,90", async () => {
+  const p = montarPagina({ url: "https://zatticonsultoria.com.br/raio-x-delivery/", rastreio: { config: { pixelId: "777", ativo: true } }, bump: true, bump99: true, atributos: { "data-valor-bump": "4.90", "data-valor-bump-99": "14.90" } });
+  const r0 = p.fbq.length;
+  await p.enviar();
+  const ic = JSON.parse(JSON.stringify(p.fbq.slice(r0).find((e) => e[1] === "InitiateCheckout")));
+  assert.equal(ic[2].value, 66.8);
 });

@@ -69,9 +69,12 @@ test("página: tudo que fala em prazo nasce escondido e o formulário de checkou
   tags.forEach((t) => assert.match(t, /\bhidden\b/, t));
   assert.match(html, /<form class="checkout-form" data-produto="raio-x-delivery" data-valor="47.00" data-valor-bump="4.90"/);
   assert.match(html, /<input type="checkbox" name="atualizacoes" value="sim">/);
+  assert.match(html, /data-valor-bump-99="14.90"/);
+  assert.match(html, /<input type="checkbox" name="expert99" value="sim">/);
+  assert.match(html, /Expert 99 por mais R\$ 14,90/);
   assert.match(html, /<input type="checkbox" name="aceite" value="sim" required>/);
   assert.match(html, /id="modal-raio-x"/);
   assert.ok((html.match(/data-open="modal-raio-x"/g) || []).length >= 3, "CTA que abre o formulário repetido");
-  assert.match(html, /src="\/assets\/zatti-hub.js\?v=20261127"/);
+  assert.match(html, /src="\/assets\/zatti-hub.js\?v=20261129"/);
   assert.match(html, /src="\/assets\/rastreio.js"/);
 });
