@@ -34,10 +34,21 @@ var VINI_OFERTA_URL = "https://vini-production-33a6.up.railway.app/site/oferta";
     var doc = win.document;
     var token = new URLSearchParams(win.location.search).get("o") || "";
     if (!/^[0-9a-f]{32}$/.test(token)) return encerrar(doc, null);
+    var tentativas = 0;
+    // Só 404 ou valendo:false dizem que terminou. Vini fora, limite ou rede caída: tenta de novo, nunca diz "terminou" por engano (revisão 29/11).
+    function falhaPassageira() {
+      tentativas++;
+      doc.querySelector('[data-estado="carregando"] p').textContent = tentativas < 6 ? "Não consegui carregar a sua condição. Tentando de novo..." : "Não consegui carregar a sua condição. Confira a sua internet e abra o link de novo.";
+      mostrar(doc, "carregando");
+      if (tentativas < 6) win.setTimeout(buscar, 3000);
+    }
+    function buscar() {
     win.fetch(VINI_OFERTA_URL + "?o=" + token, { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) { if (r.status === 404) return { naoExiste: true }; return r.ok ? r.json() : null; })
       .then(function (o) {
-        if (!o || !o.valendo || !/^https:\/\//.test(String(o.pagamento || ""))) return encerrar(doc, o);
+        if (!o) return falhaPassageira();
+        if (o.naoExiste) return encerrar(doc, null);
+        if (!o.valendo || !/^https:\/\//.test(String(o.pagamento || ""))) return encerrar(doc, o);
         var desvio = o.agora - Date.now(); // relógio do servidor manda
         doc.querySelector("[data-ate]").textContent = hora(o.ate);
         doc.querySelector("[data-preco]").textContent = reais(o.preco);
@@ -60,7 +71,9 @@ var VINI_OFERTA_URL = "https://vini-production-33a6.up.railway.app/site/oferta";
           win.setTimeout(passo, 250);
         })();
       })
-      .catch(function () { encerrar(doc, null); });
+      .catch(falhaPassageira);
+    }
+    buscar();
   }
   return { iniciar: iniciar, relogio: relogio, reais: reais };
 });
