@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Conectando | Zatti</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0D1F2D;color:#F4EDE1;font:17px/1.6 "DM Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;padding:24px}p{max-width:36ch;margin:0}</style>
+</head>
+<body>
+<p id="msg">Conectando ao computador do Vini. Esta aba pode ser fechada depois da confirmação.</p>
+<script>
+// Retorno do login do Threads (só aceita https): repassa code e state ao script local na porta 8918 (29/11).
+var q = location.search;
+if (/[?&](code|error)=/.test(q)) location.replace('http://localhost:8918/' + q);
+else document.getElementById('msg').textContent = 'Nada para conectar por aqui.';
+</script>
+</body>
+</html>
