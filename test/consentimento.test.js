@@ -110,13 +110,13 @@ test("aceitar: carrega o Pixel na hora e nas próximas páginas; escolha vence e
 const OBRIGADO = "https://zatticonsultoria.com.br/raio-x-delivery/obrigado/?collection_id=123456&collection_status=approved&payment_id=123456&status=approved&external_reference=L1&payment_type=credit_card&merchant_order_id=9&preference_id=P1";
 const aceito = () => armazenamento({ zatti_consentimento: JSON.stringify({ escolha: "aceito", em: Date.now() }) });
 
-test("Purchase no obrigado: eventID compra-<payment_id>, 47 BRL, uma vez por payment_id", () => {
+test("Purchase no obrigado: eventID compra-<payment_id>, 97 BRL (preço desde 21/12), uma vez por payment_id", () => {
   const st = aceito();
   const w = janela(OBRIGADO, LIGADO, st);
   R.criar(w).iniciar();
   const compras = eventos(w, "Purchase");
   assert.equal(compras.length, 1);
-  assert.deepEqual(compras[0][2], { value: 47, currency: "BRL", content_name: "Expert iFood", content_ids: ["raio-x-delivery"], content_type: "product" });
+  assert.deepEqual(compras[0][2], { value: 97, currency: "BRL", content_name: "Expert iFood", content_ids: ["raio-x-delivery"], content_type: "product" });
   assert.deepEqual(compras[0][3], { eventID: "compra-123456" });
   const w2 = janela(OBRIGADO, LIGADO, st); // recarregou a página
   R.criar(w2).iniciar();
